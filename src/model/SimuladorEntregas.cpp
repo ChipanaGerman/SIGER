@@ -134,6 +134,7 @@ void SimuladorEntregas::hiloRepartidor(std::shared_ptr<Repartidor> rep) {
     if (!rep || !rep->getVehiculo()) return;
     const std::string tipoVehiculo = rep->getVehiculo()->getTipo();
     const double capVehiculo       = rep->getVehiculo()->getCapacidadKg();
+    const double capVehiculoVol    = rep->getVehiculo()->getCapacidadVolumenM3();
 
     while (m_corriendo.load()) {
         std::shared_ptr<Pedido> pedido;
@@ -142,16 +143,16 @@ void SimuladorEntregas::hiloRepartidor(std::shared_ptr<Repartidor> rep) {
         {
             std::unique_lock<std::mutex> lock(m_mutex);
 
-            m_condVar.wait_for(lock, std::chrono::milliseconds(200), [this, &tipoVehiculo, capVehiculo] {
+            m_condVar.wait_for(lock, std::chrono::milliseconds(200), [this, &tipoVehiculo, capVehiculo, capVehiculoVol] {
                 if (!m_corriendo.load()) return true;
                 if (m_pausado.load() || m_colaPedidos->isEmpty()) return false;
 
                 // Solo despertar si hay un pedido en cola que este vehículo pueda atender
-                return m_colaPedidos->contieneSi([&tipoVehiculo, capVehiculo](const std::shared_ptr<Pedido>& p) {
+                return m_colaPedidos->contieneSi([&tipoVehiculo, capVehiculo, capVehiculoVol](const std::shared_ptr<Pedido>& p) {
                     if (!p || p->getEstado() == EstadoPedido::FALLIDO || p->getEstado() == EstadoPedido::COMPLETADO) {
                         return false;
                     }
-                    return p->esCompatibleCon(tipoVehiculo, capVehiculo);
+                    return p->esCompatibleCon(tipoVehiculo, capVehiculo, capVehiculoVol);
                 });
             });
 
@@ -159,11 +160,11 @@ void SimuladorEntregas::hiloRepartidor(std::shared_ptr<Repartidor> rep) {
             if (m_pausado.load() || m_colaPedidos->isEmpty()) continue;
 
             // Extraer el primer pedido compatible con este vehículo
-            auto optPedido = m_colaPedidos->extraerSi([&tipoVehiculo, capVehiculo](const std::shared_ptr<Pedido>& p) {
+            auto optPedido = m_colaPedidos->extraerSi([&tipoVehiculo, capVehiculo, capVehiculoVol](const std::shared_ptr<Pedido>& p) {
                 if (!p || p->getEstado() == EstadoPedido::FALLIDO || p->getEstado() == EstadoPedido::COMPLETADO) {
                     return false;
                 }
-                return p->esCompatibleCon(tipoVehiculo, capVehiculo);
+                return p->esCompatibleCon(tipoVehiculo, capVehiculo, capVehiculoVol);
             });
 
             if (!optPedido.has_value()) {

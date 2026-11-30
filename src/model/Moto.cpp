@@ -8,8 +8,8 @@
 
 namespace siger {
 
-Moto::Moto(const std::string& id, const std::string& placa, double capacidadKg)
-    : Vehiculo(id, placa, capacidadKg, 60.0)  // velocidad promedio moto: 60 km/h
+Moto::Moto(const std::string& id, const std::string& placa, double capacidadKg, double capacidadVolumenM3)
+    : Vehiculo(id, placa, capacidadKg, 60.0, capacidadVolumenM3)  // velocidad promedio moto: 60 km/h
 {}
 
 double Moto::calcularCosto(double distanciaKm, double pesoKg) const {
@@ -32,7 +32,7 @@ double Moto::calcularTiempoEntrega(double distanciaKm) const {
 std::string Moto::getDescripcion() const {
     std::ostringstream oss;
     oss << "🏍️  Moto [" << m_placa << "]"
-        << " | Cap: " << m_capacidadKg << " kg"
+        << " | Cap: " << m_capacidadKg << " kg / " << m_capacidadVolumenM3 << " m³"
         << " | Vel: " << m_velocidadKmh << " km/h"
         << " | Tarifa: S/." << TARIFA_KM << "/km";
     return oss.str();

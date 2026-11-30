@@ -12,13 +12,15 @@ namespace siger {
 class Moto : public Vehiculo {
 public:
     /**
-     * @param id          Identificador único.
-     * @param placa       Placa del vehículo.
-     * @param capacidadKg Capacidad máxima en kg (default 15 kg).
+     * @param id                 Identificador único.
+     * @param placa              Placa del vehículo.
+     * @param capacidadKg        Capacidad máxima en kg (default 15 kg).
+     * @param capacidadVolumenM3 Capacidad máxima en m³ (default 0.04 m³ = 40 L).
      */
     Moto(const std::string& id,
          const std::string& placa,
-         double capacidadKg = 15.0);
+         double capacidadKg = 15.0,
+         double capacidadVolumenM3 = 0.04);
 
     double      calcularCosto(double distanciaKm, double pesoKg) const override;
     std::string getTipo()                                        const override;

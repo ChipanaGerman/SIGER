@@ -24,6 +24,7 @@ signals:
     void sigNuevoPedido(const QString& tipo,
                         const QString& descripcion,
                         double peso,
+                        double volumen,
                         const QString& origen,
                         const QString& destino,
                         double distancia,
@@ -40,6 +41,7 @@ private:
     QLineEdit*      m_txtDescripcion{nullptr};
     QComboBox*      m_cmbTipo{nullptr};
     QDoubleSpinBox* m_spnPeso{nullptr};
+    QDoubleSpinBox* m_spnVolumen{nullptr};
     QComboBox*      m_cmbOrigen{nullptr};
     QComboBox*      m_cmbDestino{nullptr};
     QDoubleSpinBox* m_spnDistancia{nullptr};

@@ -19,31 +19,46 @@ Pedido::Pedido(const std::string& id,
     , m_distanciaKm(distanciaKm)
     , m_tipoVehiculoRequerido(tipoVehiculo)
 {
-    // Cálculo inicial de tarifa según estrategia adecuada
+    // Cálculo inicial de tarifa según estrategia adecuada (usando peso facturable en logística: max(peso, vol * 200))
     double peso = m_paquete ? m_paquete->getPesoKg() : 1.0;
+    double vol  = m_paquete ? m_paquete->getVolumenM3() : 0.01;
+    double pesoFacturable = std::max(peso, vol * 200.0);
     bool esFragil = m_paquete && m_paquete->requiereManejoEspecial();
-    if (peso > 100.0) {
-        m_costoEnvio = TarifaPesadaStrategy().calcularTarifa(m_distanciaKm, peso, esFragil);
+    if (pesoFacturable > 100.0) {
+        m_costoEnvio = TarifaPesadaStrategy().calcularTarifa(m_distanciaKm, pesoFacturable, esFragil);
     } else if (esFragil) {
-        m_costoEnvio = TarifaFragilStrategy().calcularTarifa(m_distanciaKm, peso, esFragil);
+        m_costoEnvio = TarifaFragilStrategy().calcularTarifa(m_distanciaKm, pesoFacturable, esFragil);
     } else {
-        m_costoEnvio = TarifaEstandarStrategy().calcularTarifa(m_distanciaKm, peso, esFragil);
+        m_costoEnvio = TarifaEstandarStrategy().calcularTarifa(m_distanciaKm, pesoFacturable, esFragil);
     }
 }
 
 std::string Pedido::getTipoVehiculoRequerido() const {
-    if (!m_tipoVehiculoRequerido.empty()) {
+    if (!m_tipoVehiculoRequerido.empty() &&
+        m_tipoVehiculoRequerido != "Auto-asignación" &&
+        m_tipoVehiculoRequerido != "Flexible" &&
+        m_tipoVehiculoRequerido != "Cualquiera") {
         return m_tipoVehiculoRequerido;
     }
     double peso = m_paquete ? m_paquete->getPesoKg() : 1.0;
-    if (peso <= 15.0) return "Moto";
-    if (peso <= 100.0) return "Auto";
-    return "Camion";
+    double vol  = m_paquete ? m_paquete->getVolumenM3() : 0.01;
+
+    // Si excede el peso (100 kg) o el volumen (0.40 m³) del Auto -> Camión
+    if (peso > 100.0 || vol > 0.40) return "Camion";
+    // Si excede el peso (15 kg) o el volumen (0.04 m³) de la Moto -> Auto
+    // (Ejemplo de la cátedra: 15 kg de plumas con vol = 0.18 m³ se asigna a Auto)
+    if (peso > 15.0 || vol > 0.04) return "Auto";
+    // Si cabe en peso y volumen en la moto
+    return "Moto";
 }
 
-bool Pedido::esCompatibleCon(const std::string& tipoVehiculo, double capacidadKg) const {
+bool Pedido::esCompatibleCon(const std::string& tipoVehiculo, double capacidadKg, double capacidadVolumenM3) const {
     double peso = m_paquete ? m_paquete->getPesoKg() : 0.0;
+    double vol  = m_paquete ? m_paquete->getVolumenM3() : 0.0;
     if (peso > capacidadKg) {
+        return false;
+    }
+    if (capacidadVolumenM3 > 0.0 && vol > capacidadVolumenM3) {
         return false;
     }
     // Si se exigió un vehículo exclusivo y específico, debe coincidir exactamente

@@ -24,6 +24,7 @@ public slots:
                          const QString& tipo,
                          const QString& estado,
                          double peso,
+                         double volumen,
                          const QString& origen,
                          const QString& destino,
                          const QString& vehiculo = "Auto",

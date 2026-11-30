@@ -50,7 +50,8 @@ public:
     virtual std::shared_ptr<Vehiculo> crearVehiculo(
         const std::string& id,
         const std::string& placa,
-        double             capacidadKg) const = 0;
+        double             capacidadKg,
+        double             capacidadVolumenM3 = -1.0) const = 0;
 
     /**
      * @brief Devuelve el nombre del tipo de vehículo que produce esta fábrica.
@@ -78,7 +79,8 @@ public:
     std::shared_ptr<Vehiculo> crearVehiculo(
         const std::string& id,
         const std::string& placa,
-        double             capacidadKg) const override;
+        double             capacidadKg,
+        double             capacidadVolumenM3 = -1.0) const override;
 
     /**
      * @brief Devuelve el tipo de vehículo producido.
@@ -101,12 +103,14 @@ public:
      * @param id          Identificador único.
      * @param placa       Matrícula del auto.
      * @param capacidadKg Capacidad de carga en kg.
+     * @param capacidadVolumenM3 Capacidad en m³.
      * @return shared_ptr<Vehiculo> apuntando a una instancia Auto.
      */
     std::shared_ptr<Vehiculo> crearVehiculo(
         const std::string& id,
         const std::string& placa,
-        double             capacidadKg) const override;
+        double             capacidadKg,
+        double             capacidadVolumenM3 = -1.0) const override;
 
     /**
      * @brief Devuelve el tipo de vehículo producido.
@@ -129,12 +133,14 @@ public:
      * @param id          Identificador único.
      * @param placa       Matrícula del camión.
      * @param capacidadKg Capacidad de carga en kg.
+     * @param capacidadVolumenM3 Capacidad en m³.
      * @return shared_ptr<Vehiculo> apuntando a una instancia Camion.
      */
     std::shared_ptr<Vehiculo> crearVehiculo(
         const std::string& id,
         const std::string& placa,
-        double             capacidadKg) const override;
+        double             capacidadKg,
+        double             capacidadVolumenM3 = -1.0) const override;
 
     /**
      * @brief Devuelve el tipo de vehículo producido.
@@ -193,7 +199,8 @@ public:
         const std::string& tipo,
         const std::string& id,
         const std::string& placa,
-        double             capacidadKg);
+        double             capacidadKg,
+        double             capacidadVolumenM3 = -1.0);
 
     /**
      * @brief Registra las tres fábricas estándar del sistema.

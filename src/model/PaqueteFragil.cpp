@@ -10,8 +10,9 @@ PaqueteFragil::PaqueteFragil(const std::string& id,
                              const std::string& descripcion,
                              double pesoKg,
                              const std::string& direccionDestino,
-                             double valorAsegurado)
-    : Paquete(id, descripcion, pesoKg, direccionDestino)
+                             double valorAsegurado,
+                             double volumenM3)
+    : Paquete(id, descripcion, pesoKg, direccionDestino, volumenM3)
     , m_valorAsegurado(valorAsegurado)
 {}
 

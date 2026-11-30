@@ -16,7 +16,8 @@ public:
                   const std::string& descripcion,
                   double pesoKg,
                   const std::string& direccionDestino,
-                  double valorAsegurado);
+                  double valorAsegurado,
+                  double volumenM3 = 0.01);
 
     int         calcularPrioridad()      const override;
     std::string getTipo()                const override;

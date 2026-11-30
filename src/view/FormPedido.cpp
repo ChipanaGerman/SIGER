@@ -42,6 +42,15 @@ void FormPedido::setupUi() {
     m_spnPeso->setSuffix(" kg");
     formLayout->addRow("Peso:", m_spnPeso);
 
+    m_spnVolumen = new QDoubleSpinBox(this);
+    m_spnVolumen->setRange(0.001, 15.0);
+    m_spnVolumen->setDecimals(3);
+    m_spnVolumen->setSingleStep(0.005);
+    m_spnVolumen->setValue(0.010);
+    m_spnVolumen->setSuffix(" m³");
+    m_spnVolumen->setToolTip("Volumen en m³ (Ej: 0.010 m³ estándar, 0.180 m³ 15kg plumas)");
+    formLayout->addRow("Volumen:", m_spnVolumen);
+
     const QStringList ubicaciones = {
         "Plaza de Armas",
         "Calle Mercaderes 120",
@@ -92,26 +101,31 @@ void FormPedido::setupUi() {
     formLayout->addRow("Distancia Est.:", m_spnDistancia);
 
     m_cmbVehiculo = new QComboBox(this);
-    m_cmbVehiculo->addItem("Moto (hasta 15kg)");
-    m_cmbVehiculo->addItem("Auto (hasta 100kg)");
-    m_cmbVehiculo->addItem("Camión (hasta 2000kg)");
+    m_cmbVehiculo->addItem("Moto (hasta 15kg / 0.04m³)");
+    m_cmbVehiculo->addItem("Auto (hasta 100kg / 0.40m³)");
+    m_cmbVehiculo->addItem("Camión (hasta 2000kg / 8.00m³)");
     formLayout->addRow("Vehículo Sugerido:", m_cmbVehiculo);
 
     m_lblCosto = new QLabel("S/. 0.00", this);
     m_lblCosto->setStyleSheet("font-weight: bold; font-size: 14px; color: #2E7D32; background: #E8F5E9; padding: 4px 8px; border-radius: 4px;");
     formLayout->addRow("Tarifa Estimada:", m_lblCosto);
 
-    // Autocompletar y sugerir el vehículo óptimo estrictamente según el peso del paquete
-    connect(m_spnPeso, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, [this](double val) {
-        if (val <= 15.0) {
-            m_cmbVehiculo->setCurrentIndex(0); // Moto (hasta 15kg)
-        } else if (val <= 100.0) {
-            m_cmbVehiculo->setCurrentIndex(1); // Auto (hasta 100kg)
+    // Sugerir el vehículo óptimo según el peso y el volumen del paquete (ej. 15 kg plumas -> Auto)
+    auto sugerirVehiculo = [this]() {
+        double valPeso = m_spnPeso->value();
+        double valVol  = m_spnVolumen->value();
+        if (valPeso > 100.0 || valVol > 0.40) {
+            m_cmbVehiculo->setCurrentIndex(2); // Camión (hasta 2000kg / 8.00m³)
+        } else if (valPeso > 15.0 || valVol > 0.04) {
+            m_cmbVehiculo->setCurrentIndex(1); // Auto (hasta 100kg / 0.40m³)
         } else {
-            m_cmbVehiculo->setCurrentIndex(2); // Camión (hasta 2000kg)
+            m_cmbVehiculo->setCurrentIndex(0); // Moto (hasta 15kg / 0.04m³)
         }
         actualizarEstimaciones();
-    });
+    };
+
+    connect(m_spnPeso, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, sugerirVehiculo);
+    connect(m_spnVolumen, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, sugerirVehiculo);
 
     connect(m_cmbOrigen, &QComboBox::currentTextChanged, this, &FormPedido::actualizarEstimaciones);
     connect(m_cmbDestino, &QComboBox::currentTextChanged, this, &FormPedido::actualizarEstimaciones);
@@ -120,14 +134,14 @@ void FormPedido::setupUi() {
         // Recalcular costo si el usuario altera manualmente la distancia
         bool esFragil = m_cmbTipo->currentText().contains("Frágil", Qt::CaseInsensitive);
         double dist = m_spnDistancia->value();
-        double peso = m_spnPeso->value();
+        double pesoFacturable = std::max(m_spnPeso->value(), m_spnVolumen->value() * 200.0);
         double costo = 0.0;
-        if (peso > 100.0) {
-            costo = TarifaPesadaStrategy().calcularTarifa(dist, peso, esFragil);
+        if (pesoFacturable > 100.0) {
+            costo = TarifaPesadaStrategy().calcularTarifa(dist, pesoFacturable, esFragil);
         } else if (esFragil) {
-            costo = TarifaFragilStrategy().calcularTarifa(dist, peso, esFragil);
+            costo = TarifaFragilStrategy().calcularTarifa(dist, pesoFacturable, esFragil);
         } else {
-            costo = TarifaEstandarStrategy().calcularTarifa(dist, peso, esFragil);
+            costo = TarifaEstandarStrategy().calcularTarifa(dist, pesoFacturable, esFragil);
         }
         m_lblCosto->setText(QString("S/. %1").arg(costo, 0, 'f', 2));
     });
@@ -151,15 +165,17 @@ void FormPedido::actualizarEstimaciones() {
     m_spnDistancia->setValue(km);
 
     double peso = m_spnPeso->value();
+    double vol  = m_spnVolumen->value();
+    double pesoFacturable = std::max(peso, vol * 200.0);
     bool esFragil = m_cmbTipo->currentText().contains("Frágil", Qt::CaseInsensitive);
 
     double costo = 0.0;
-    if (peso > 100.0) {
-        costo = TarifaPesadaStrategy().calcularTarifa(km, peso, esFragil);
+    if (pesoFacturable > 100.0) {
+        costo = TarifaPesadaStrategy().calcularTarifa(km, pesoFacturable, esFragil);
     } else if (esFragil) {
-        costo = TarifaFragilStrategy().calcularTarifa(km, peso, esFragil);
+        costo = TarifaFragilStrategy().calcularTarifa(km, pesoFacturable, esFragil);
     } else {
-        costo = TarifaEstandarStrategy().calcularTarifa(km, peso, esFragil);
+        costo = TarifaEstandarStrategy().calcularTarifa(km, pesoFacturable, esFragil);
     }
     m_lblCosto->setText(QString("S/. %1").arg(costo, 0, 'f', 2));
 }
@@ -172,25 +188,28 @@ void FormPedido::onBtnRegistrarClicked() {
 
     QString tipo = m_cmbTipo->currentText();
     double peso = m_spnPeso->value();
+    double volumen = m_spnVolumen->value();
     QString origen = m_cmbOrigen->currentText();
     QString destino = m_cmbDestino->currentText();
     double dist = m_spnDistancia->value();
     QString vehiculo = m_cmbVehiculo->currentText();
 
     bool esFragil = tipo.contains("Frágil", Qt::CaseInsensitive);
+    double pesoFacturable = std::max(peso, volumen * 200.0);
     double costo = 0.0;
-    if (peso > 100.0) {
-        costo = TarifaPesadaStrategy().calcularTarifa(dist, peso, esFragil);
+    if (pesoFacturable > 100.0) {
+        costo = TarifaPesadaStrategy().calcularTarifa(dist, pesoFacturable, esFragil);
     } else if (esFragil) {
-        costo = TarifaFragilStrategy().calcularTarifa(dist, peso, esFragil);
+        costo = TarifaFragilStrategy().calcularTarifa(dist, pesoFacturable, esFragil);
     } else {
-        costo = TarifaEstandarStrategy().calcularTarifa(dist, peso, esFragil);
+        costo = TarifaEstandarStrategy().calcularTarifa(dist, pesoFacturable, esFragil);
     }
 
-    emit sigNuevoPedido(tipo, desc, peso, origen, destino, dist, vehiculo, costo);
+    emit sigNuevoPedido(tipo, desc, peso, volumen, origen, destino, dist, vehiculo, costo);
 
     m_txtDescripcion->clear();
-    m_spnPeso->setValue(2.0); // Al resetear a 2.0 kg, autoselecciona Moto automáticamente
+    m_spnPeso->setValue(2.0); // Reset a 2.0 kg
+    m_spnVolumen->setValue(0.010); // Reset a 0.010 m³
 }
 
 } // namespace siger

@@ -33,9 +33,11 @@ std::map<std::string, std::unique_ptr<VehiculoFactory>> FactoriaVehiculos::s_reg
 std::shared_ptr<Vehiculo> MotoFactory::crearVehiculo(
     const std::string& id,
     const std::string& placa,
-    double             capacidadKg) const
+    double             capacidadKg,
+    double             capacidadVolumenM3) const
 {
-    return std::make_shared<Moto>(id, placa, capacidadKg);
+    double vol = (capacidadVolumenM3 > 0.0) ? capacidadVolumenM3 : 0.04;
+    return std::make_shared<Moto>(id, placa, capacidadKg, vol);
 }
 
 /**
@@ -56,9 +58,11 @@ std::string MotoFactory::getTipoVehiculo() const
 std::shared_ptr<Vehiculo> AutoFactory::crearVehiculo(
     const std::string& id,
     const std::string& placa,
-    double             capacidadKg) const
+    double             capacidadKg,
+    double             capacidadVolumenM3) const
 {
-    return std::make_shared<Auto>(id, placa, capacidadKg);
+    double vol = (capacidadVolumenM3 > 0.0) ? capacidadVolumenM3 : 0.40;
+    return std::make_shared<Auto>(id, placa, capacidadKg, vol);
 }
 
 /**
@@ -79,9 +83,11 @@ std::string AutoFactory::getTipoVehiculo() const
 std::shared_ptr<Vehiculo> CamionFactory::crearVehiculo(
     const std::string& id,
     const std::string& placa,
-    double             capacidadKg) const
+    double             capacidadKg,
+    double             capacidadVolumenM3) const
 {
-    return std::make_shared<Camion>(id, placa, capacidadKg);
+    double vol = (capacidadVolumenM3 > 0.0) ? capacidadVolumenM3 : 8.00;
+    return std::make_shared<Camion>(id, placa, capacidadKg, vol);
 }
 
 /**
@@ -119,14 +125,15 @@ std::shared_ptr<Vehiculo> FactoriaVehiculos::crear(
     const std::string& tipo,
     const std::string& id,
     const std::string& placa,
-    double             capacidadKg)
+    double             capacidadKg,
+    double             capacidadVolumenM3)
 {
     auto it = s_registro.find(tipo);
     if (it == s_registro.end()) {
         throw std::invalid_argument(
             "FactoriaVehiculos::crear — tipo no registrado: \"" + tipo + "\"");
     }
-    return it->second->crearVehiculo(id, placa, capacidadKg);
+    return it->second->crearVehiculo(id, placa, capacidadKg, capacidadVolumenM3);
 }
 
 /**

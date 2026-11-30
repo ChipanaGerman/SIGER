@@ -39,11 +39,11 @@ void FlotaView::setupUi() {
     auto grid = new QGridLayout(container);
     grid->setSpacing(12);
 
-    crearTarjeta("R-101", "Carlos Quispe (Moto 1)", "Moto",   "MTO-501", 15.0,   "🏍️");
-    crearTarjeta("R-102", "Lucía Torres (Moto 2)",  "Moto",   "MTO-502", 15.0,   "🏍️");
-    crearTarjeta("R-103", "María Flores (Auto 1)",  "Auto",   "AUT-701", 100.0,  "🚗");
-    crearTarjeta("R-104", "Jorge Ramos (Auto 2)",   "Auto",   "AUT-702", 100.0,  "🚗");
-    crearTarjeta("R-105", "Pedro Mamani (Camión)",  "Camion", "CAM-901", 2000.0, "🚚");
+    crearTarjeta("R-101", "Carlos Quispe (Moto 1)", "Moto",   "MTO-501", 15.0,   0.04, "🏍️");
+    crearTarjeta("R-102", "Lucía Torres (Moto 2)",  "Moto",   "MTO-502", 15.0,   0.04, "🏍️");
+    crearTarjeta("R-103", "María Flores (Auto 1)",  "Auto",   "AUT-701", 100.0,  0.40, "🚗");
+    crearTarjeta("R-104", "Jorge Ramos (Auto 2)",   "Auto",   "AUT-702", 100.0,  0.40, "🚗");
+    crearTarjeta("R-105", "Pedro Mamani (Camión)",  "Camion", "CAM-901", 2000.0, 8.00, "🚚");
 
     int fila = 0;
     int col = 0;
@@ -66,6 +66,7 @@ void FlotaView::crearTarjeta(const QString& idRep,
                              const QString& tipo,
                              const QString& placa,
                              double capKg,
+                             double capVolM3,
                              const QString& icono) {
     auto grp = new QGroupBox(QString("%1 %2 — Placa: %3").arg(icono, nombre, placa), this);
     grp->setStyleSheet("QGroupBox { font-weight: bold; font-size: 13px; border: 1px solid #CFD8DC; border-radius: 6px; margin-top: 10px; padding: 10px; background: white; }"
@@ -75,7 +76,7 @@ void FlotaView::crearTarjeta(const QString& idRep,
     lyt->setSpacing(6);
 
     auto topInfo = new QHBoxLayout();
-    auto lblCap = new QLabel(QString("📦 Capacidad: %1 kg").arg(capKg, 0, 'f', 0), grp);
+    auto lblCap = new QLabel(QString("📦 Cap: %1 kg | 📐 Vol: %2 m³").arg(capKg, 0, 'f', 0).arg(capVolM3, 0, 'f', 2), grp);
     lblCap->setStyleSheet("color: #546E7A; font-size: 11px;");
     topInfo->addWidget(lblCap);
     topInfo->addStretch();
@@ -107,6 +108,7 @@ void FlotaView::crearTarjeta(const QString& idRep,
     tv.tipoVehiculo = tipo;
     tv.placa = placa;
     tv.capacidadKg = capKg;
+    tv.capacidadVolumenM3 = capVolM3;
     tv.grupo = grp;
     tv.lblEstado = lblEstado;
     tv.lblPedido = lblPedido;

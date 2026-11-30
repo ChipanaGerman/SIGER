@@ -10,8 +10,9 @@ PaqueteEstandar::PaqueteEstandar(const std::string& id,
                                  const std::string& descripcion,
                                  double pesoKg,
                                  const std::string& direccionDestino,
-                                 int diasEntrega)
-    : Paquete(id, descripcion, pesoKg, direccionDestino)
+                                 int diasEntrega,
+                                 double volumenM3)
+    : Paquete(id, descripcion, pesoKg, direccionDestino, volumenM3)
     , m_diasEntrega(diasEntrega)
 {}
 

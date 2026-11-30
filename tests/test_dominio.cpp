@@ -197,6 +197,48 @@ void test_estrategias_tarifa_strategy() {
     ASSERT_EQ(pedido.getCostoEnvio(), 25.50, "SetCostoEnvio manual funciona");
 }
 
+// ── Test 7: Capacidad y Validación de Volumen (Caso Plumas vs Moto/Auto) ──
+void test_capacidad_volumen_plumas() {
+    std::cout << "\n=== Test: Volumen y Capacidad (Retroalimentación Docente: 15kg plumas) ===\n";
+
+    auto moto = std::make_shared<Moto>("M1", "MTO-001", 15.0, 0.04);
+    auto autoVeh = std::make_shared<Auto>("A1", "AUT-001", 100.0, 0.40);
+    auto camion = std::make_shared<Camion>("C1", "CAM-001", 2000.0, 8.00);
+
+    // Caso planteado por la docente: 15 kg de plumas tienen un volumen considerable (ej. 0.18 m³ = 180 litros)
+    const double pesoPlumas = 15.0; // En peso cabe en la moto (15kg <= 15kg)
+    const double volPlumas  = 0.18; // En volumen NO cabe en la moto (0.18 > 0.04 m³)
+
+    // 1. Verificación en Moto: rechaza por volumen a pesar de cumplir en peso
+    ASSERT_TRUE(moto->puedeCargar(pesoPlumas), "Moto acepta 15kg si no se evalúa volumen");
+    ASSERT_TRUE(!moto->puedeCargar(pesoPlumas, volPlumas), "Moto RECHAZA 15kg de plumas debido al exceso de volumen (0.18 m³ > 0.04 m³)");
+
+    // 2. Verificación en Auto: acepta porque peso <= 100kg y volumen <= 0.40 m³
+    ASSERT_TRUE(autoVeh->puedeCargar(pesoPlumas, volPlumas), "Auto ACEPTA 15kg de plumas (0.18 m³ <= 0.40 m³)");
+
+    // 3. Verificación en Pedido: getTipoVehiculoRequerido() asigna automáticamente "Auto" y no "Moto"
+    auto paqPlumas = std::make_shared<PaqueteEstandar>("P-PLUMAS", "15kg de plumas y plumon", pesoPlumas, "Yanahuara", 2, volPlumas);
+    Pedido pedidoPlumas("PED-FEATHER", paqPlumas, "Plaza de Armas", "Yanahuara", 4.0, "");
+
+    ASSERT_EQ(pedidoPlumas.getTipoVehiculoRequerido(), "Auto", "Pedido de plumas auto-requiere 'Auto' por restricción de volumen");
+
+    // 4. Verificación de compatibilidad con esCompatibleCon
+    ASSERT_TRUE(!pedidoPlumas.esCompatibleCon("Moto", 15.0, 0.04), "Pedido de plumas NO es compatible con Moto (excede volumen)");
+    ASSERT_TRUE(pedidoPlumas.esCompatibleCon("Auto", 100.0, 0.40), "Pedido de plumas ES compatible con Auto");
+    ASSERT_TRUE(pedidoPlumas.esCompatibleCon("Camion", 2000.0, 8.00), "Pedido de plumas ES compatible con Camión");
+
+    // 5. Asignación a Repartidor con Moto falla, con Auto triunfa
+    auto repMoto = std::make_shared<Repartidor>("R1", "Repartidor Moto", moto);
+    auto repAuto = std::make_shared<Repartidor>("R2", "Repartidor Auto", autoVeh);
+
+    auto pedShared = std::make_shared<Pedido>(pedidoPlumas);
+    bool asignadoMoto = repMoto->asignarPedido(pedShared);
+    ASSERT_TRUE(!asignadoMoto, "Repartidor con Moto no puede recibir el pedido de plumas por volumen");
+
+    bool asignadoAuto = repAuto->asignarPedido(pedShared);
+    ASSERT_TRUE(asignadoAuto, "Repartidor con Auto asigna con éxito el pedido de plumas");
+}
+
 // ── Main ─────────────────────────────────────────────────────────────
 int main() {
     std::cout << "╔══════════════════════════════════════════╗\n";
@@ -209,6 +251,7 @@ int main() {
     test_repartidor();
     test_prioridad_urgente();
     test_estrategias_tarifa_strategy();
+    test_capacidad_volumen_plumas();
 
     std::cout << "\n────────────────────────────────────────────\n";
     std::cout << "Resultados: " << testsPasados << " pasados, "

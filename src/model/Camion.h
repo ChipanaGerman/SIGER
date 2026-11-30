@@ -11,7 +11,8 @@ class Camion : public Vehiculo {
 public:
     Camion(const std::string& id,
            const std::string& placa,
-           double capacidadKg = 2000.0);
+           double capacidadKg = 2000.0,
+           double capacidadVolumenM3 = 8.0);
 
     double      calcularCosto(double distanciaKm, double pesoKg) const override;
     std::string getTipo()                                        const override;

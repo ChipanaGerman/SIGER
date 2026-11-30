@@ -28,6 +28,7 @@ void PedidoController::onEvento(const DatoEvento& evento) {
                     QString::fromStdString(ped->getPaquete() ? ped->getPaquete()->getTipo() : "Estándar"),
                     QString::fromStdString(ped->getEstadoStr()),
                     ped->getPaquete() ? ped->getPaquete()->getPesoKg() : 1.0,
+                    ped->getPaquete() ? ped->getPaquete()->getVolumenM3() : 0.01,
                     QString::fromStdString(ped->getOrigen()),
                     QString::fromStdString(ped->getDestino()),
                     QString::fromStdString(ped->getTipoVehiculoRequerido()),
@@ -92,6 +93,7 @@ void PedidoController::onEvento(const DatoEvento& evento) {
 void PedidoController::slotAgregarPedido(const QString& tipo,
                                          const QString& descripcion,
                                          double peso,
+                                         double volumen,
                                          const QString& origen,
                                          const QString& destino,
                                          double distancia,
@@ -110,7 +112,8 @@ void PedidoController::slotAgregarPedido(const QString& tipo,
             descripcion.toStdString(),
             peso,
             destino.toStdString(),
-            1200.0 // valor asegurado base
+            1200.0, // valor asegurado base
+            volumen
         );
     } else {
         paquete = std::make_shared<PaqueteEstandar>(
@@ -118,7 +121,8 @@ void PedidoController::slotAgregarPedido(const QString& tipo,
             descripcion.toStdString(),
             peso,
             destino.toStdString(),
-            2 // dias entrega base
+            2, // dias entrega base
+            volumen
         );
     }
 
@@ -129,11 +133,21 @@ void PedidoController::slotAgregarPedido(const QString& tipo,
         tipoVehiculo.contains("Flexible", Qt::CaseInsensitive)) {
         vehiculoReq = ""; // Flexible: cualquier vehículo con capacidad suficiente puede transportarlo
     } else if (tipoVehiculo.contains("Moto", Qt::CaseInsensitive)) {
-        vehiculoReq = (peso <= 15.0) ? "Moto" : ((peso <= 100.0) ? "Auto" : "Camion");
+        if (peso > 100.0 || volumen > 0.40) {
+            vehiculoReq = "Camion";
+        } else if (peso > 15.0 || volumen > 0.04) {
+            vehiculoReq = "Auto";
+        } else {
+            vehiculoReq = "Moto";
+        }
     } else if (tipoVehiculo.contains("Camion", Qt::CaseInsensitive) || tipoVehiculo.contains("Camión", Qt::CaseInsensitive)) {
         vehiculoReq = "Camion";
     } else {
-        vehiculoReq = (peso <= 100.0) ? "Auto" : "Camion";
+        if (peso > 100.0 || volumen > 0.40) {
+            vehiculoReq = "Camion";
+        } else {
+            vehiculoReq = "Auto";
+        }
     }
 
     auto pedido = std::make_shared<Pedido>(
@@ -170,6 +184,7 @@ void PedidoController::slotRefrescarTodos() {
             QString::fromStdString(ped->getPaquete() ? ped->getPaquete()->getTipo() : "N/A"),
             QString::fromStdString(ped->getEstadoStr()),
             ped->getPaquete() ? ped->getPaquete()->getPesoKg() : 0.0,
+            ped->getPaquete() ? ped->getPaquete()->getVolumenM3() : 0.01,
             QString::fromStdString(ped->getOrigen()),
             QString::fromStdString(ped->getDestino()),
             QString::fromStdString(ped->getTipoVehiculoRequerido()),

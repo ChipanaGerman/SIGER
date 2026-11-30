@@ -19,6 +19,7 @@ struct TarjetaVehiculo {
     QString tipoVehiculo;
     QString placa;
     double capacidadKg;
+    double capacidadVolumenM3{0.0};
 
     QGroupBox*    grupo{nullptr};
     QLabel*       lblEstado{nullptr};
@@ -58,6 +59,7 @@ private:
                       const QString& tipo,
                       const QString& placa,
                       double capKg,
+                      double capVolM3,
                       const QString& icono);
 
     QMap<QString, TarjetaVehiculo> m_vehiculos;

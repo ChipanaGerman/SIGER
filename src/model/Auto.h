@@ -11,7 +11,8 @@ class Auto : public Vehiculo {
 public:
     Auto(const std::string& id,
          const std::string& placa,
-         double capacidadKg = 100.0);
+         double capacidadKg = 100.0,
+         double capacidadVolumenM3 = 0.40);
 
     double      calcularCosto(double distanciaKm, double pesoKg) const override;
     std::string getTipo()                                        const override;

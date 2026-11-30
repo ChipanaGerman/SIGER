@@ -38,7 +38,7 @@ public:
     std::string                   getTipoVehiculoRequerido() const;
 
     // ── Verificación de compatibilidad ───────────────────────────────
-    bool esCompatibleCon(const std::string& tipoVehiculo, double capacidadKg) const;
+    bool esCompatibleCon(const std::string& tipoVehiculo, double capacidadKg, double capacidadVolumenM3 = 0.0) const;
 
     // ── Setters ──────────────────────────────────────────────────────
     void setEstado(EstadoPedido estado)         { m_estado = estado; }

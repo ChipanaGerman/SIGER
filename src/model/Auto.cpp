@@ -6,8 +6,8 @@
 
 namespace siger {
 
-Auto::Auto(const std::string& id, const std::string& placa, double capacidadKg)
-    : Vehiculo(id, placa, capacidadKg, 45.0)  // velocidad promedio en ciudad: 45 km/h
+Auto::Auto(const std::string& id, const std::string& placa, double capacidadKg, double capacidadVolumenM3)
+    : Vehiculo(id, placa, capacidadKg, 45.0, capacidadVolumenM3)  // velocidad promedio en ciudad: 45 km/h
 {}
 
 double Auto::calcularCosto(double distanciaKm, double pesoKg) const {
@@ -25,7 +25,7 @@ double Auto::calcularTiempoEntrega(double distanciaKm) const {
 std::string Auto::getDescripcion() const {
     std::ostringstream oss;
     oss << "🚗  Auto [" << m_placa << "]"
-        << " | Cap: " << m_capacidadKg << " kg"
+        << " | Cap: " << m_capacidadKg << " kg / " << m_capacidadVolumenM3 << " m³"
         << " | Vel: " << m_velocidadKmh << " km/h"
         << " | Tarifa: S/." << TARIFA_KM << "/km + S/." << TARIFA_KG << "/kg";
     return oss.str();

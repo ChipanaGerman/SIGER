@@ -296,23 +296,25 @@ void MainWindow::slotGenerarLoteDemo(int cantidad) {
     struct PlantillaPedido {
         QString descripcion;
         double peso;
+        double volumen;
         QString vehiculo;
         bool esFragil;
     };
 
     const std::vector<PlantillaPedido> plantillas = {
-        { "Insumos médicos y vacunas urgentes", 2.5, "Moto", true },
-        { "Documentos notariales y contratos", 1.2, "Moto", false },
-        { "Medicinas para Hospital Honorio Delgado", 3.0, "Moto", true },
-        { "Componentes electrónicos y chips", 4.0, "Moto", true },
-        { "Lote de laptops corporativas UNSA", 28.0, "Auto", true },
-        { "Repuestos automotrices y filtros", 45.0, "Auto", false },
-        { "Cajas de libros y material didáctico", 35.0, "Auto", false },
-        { "Equipos de telecomunicaciones", 55.0, "Auto", true },
-        { "Mobiliario ergonómico y sillas de oficina", 180.0, "Camión", false },
-        { "Electrodomésticos y refrigeración", 320.0, "Camión", true },
-        { "Cargamento de reactivos químicos", 250.0, "Camión", true },
-        { "Materiales de construcción y herramientas", 450.0, "Camión", false }
+        { "Insumos médicos y vacunas urgentes", 2.5, 0.008, "Moto", true },
+        { "Documentos notariales y contratos", 1.2, 0.003, "Moto", false },
+        { "Medicinas para Hospital Honorio Delgado", 3.0, 0.010, "Moto", true },
+        { "Componentes electrónicos y chips", 4.0, 0.012, "Moto", true },
+        { "Cargamento de plumas y plumón textil (alto volumen)", 15.0, 0.180, "Auto", false }, // Caso docente: 15kg plumas excede volumen de Moto (0.04m³) -> Auto
+        { "Lote de laptops corporativas UNSA", 28.0, 0.080, "Auto", true },
+        { "Repuestos automotrices y filtros", 45.0, 0.120, "Auto", false },
+        { "Cajas de libros y material didáctico", 35.0, 0.090, "Auto", false },
+        { "Equipos de telecomunicaciones", 55.0, 0.150, "Auto", true },
+        { "Mobiliario ergonómico y sillas de oficina", 180.0, 1.200, "Camión", false },
+        { "Electrodomésticos y refrigeración", 320.0, 2.500, "Camión", true },
+        { "Cargamento de reactivos químicos", 250.0, 1.800, "Camión", true },
+        { "Materiales de construcción y herramientas", 450.0, 3.200, "Camión", false }
     };
 
     auto* rng = QRandomGenerator::global();
@@ -334,19 +336,20 @@ void MainWindow::slotGenerarLoteDemo(int cantidad) {
         double distKm = ServicioRutas::instancia().calcularDistanciaKm(origen, destino);
         if (distKm <= 0.2) distKm = 3.5;
 
+        double pesoFacturable = std::max(item.peso, item.volumen * 200.0);
         double costo = 0.0;
-        if (item.peso > 100.0) {
-            costo = TarifaPesadaStrategy().calcularTarifa(distKm, item.peso, item.esFragil);
+        if (pesoFacturable > 100.0) {
+            costo = TarifaPesadaStrategy().calcularTarifa(distKm, pesoFacturable, item.esFragil);
         } else if (item.esFragil) {
-            costo = TarifaFragilStrategy().calcularTarifa(distKm, item.peso, item.esFragil);
+            costo = TarifaFragilStrategy().calcularTarifa(distKm, pesoFacturable, item.esFragil);
         } else {
-            costo = TarifaEstandarStrategy().calcularTarifa(distKm, item.peso, item.esFragil);
+            costo = TarifaEstandarStrategy().calcularTarifa(distKm, pesoFacturable, item.esFragil);
         }
 
         QString tipoStr = item.esFragil ? "Frágil (Cuidado especial)" : "Estándar";
-        QString vehiculoStr = item.vehiculo + " (" + QString::number(item.peso, 'f', 1) + "kg)";
+        QString vehiculoStr = item.vehiculo + " (" + QString::number(item.peso, 'f', 1) + "kg / " + QString::number(item.volumen, 'f', 2) + "m³)";
 
-        m_pedidoCtrl->slotAgregarPedido(tipoStr, item.descripcion, item.peso, origen, destino, distKm, vehiculoStr, costo);
+        m_pedidoCtrl->slotAgregarPedido(tipoStr, item.descripcion, item.peso, item.volumen, origen, destino, distKm, vehiculoStr, costo);
         totalRegistrados++;
     }
 
@@ -394,6 +397,7 @@ void MainWindow::slotGuardarSesionJson() {
             pedObj["tipoPaquete"] = QString::fromStdString(ped->getPaquete()->getTipo());
             pedObj["descripcion"] = QString::fromStdString(ped->getPaquete()->getDescripcion());
             pedObj["pesoKg"] = ped->getPaquete()->getPesoKg();
+            pedObj["volumenM3"] = ped->getPaquete()->getVolumenM3();
         }
         pedidosArray.append(pedObj);
     }
@@ -455,13 +459,14 @@ void MainWindow::slotCargarSesionJson() {
         QString tipo = pObj.value("tipoPaquete").toString("Estándar");
         QString desc = pObj.value("descripcion").toString("Envío importado");
         double peso = pObj.value("pesoKg").toDouble(2.0);
+        double volumen = pObj.value("volumenM3").toDouble(0.01);
         QString origen = pObj.value("origen").toString("Plaza de Armas");
         QString destino = pObj.value("destino").toString("Mall Aventura Porongoche");
         double distancia = pObj.value("distanciaKm").toDouble(4.5);
         QString vehiculo = pObj.value("vehiculoRequerido").toString("Moto");
         double costo = pObj.value("costoEnvio").toDouble(0.0);
 
-        m_pedidoCtrl->slotAgregarPedido(tipo, desc, peso, origen, destino, distancia, vehiculo, costo);
+        m_pedidoCtrl->slotAgregarPedido(tipo, desc, peso, volumen, origen, destino, distancia, vehiculo, costo);
         importados++;
     }
 

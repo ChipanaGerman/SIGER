@@ -52,21 +52,22 @@ void DashboardView::setupUi() {
 
     layout->addLayout(topLayout);
 
-    // Tabla con 10 columnas completas (incluyendo distancia y costo en Soles)
+    // Tabla con 11 columnas completas (incluyendo volumen, distancia y costo en Soles)
     m_tabla = new QTableWidget(this);
-    m_tabla->setColumnCount(10);
+    m_tabla->setColumnCount(11);
     m_tabla->setHorizontalHeaderLabels({
-        "ID Pedido", "Tipo", "Vehículo Req.", "Peso", "Origen", "Destino", "Distancia", "Costo", "Estado", "Acción"
+        "ID Pedido", "Tipo", "Vehículo Req.", "Peso", "Volumen", "Origen", "Destino", "Distancia", "Costo", "Estado", "Acción"
     });
     m_tabla->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     m_tabla->horizontalHeader()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
     m_tabla->horizontalHeader()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
     m_tabla->horizontalHeader()->setSectionResizeMode(2, QHeaderView::ResizeToContents);
     m_tabla->horizontalHeader()->setSectionResizeMode(3, QHeaderView::ResizeToContents);
-    m_tabla->horizontalHeader()->setSectionResizeMode(6, QHeaderView::ResizeToContents);
+    m_tabla->horizontalHeader()->setSectionResizeMode(4, QHeaderView::ResizeToContents);
     m_tabla->horizontalHeader()->setSectionResizeMode(7, QHeaderView::ResizeToContents);
     m_tabla->horizontalHeader()->setSectionResizeMode(8, QHeaderView::ResizeToContents);
     m_tabla->horizontalHeader()->setSectionResizeMode(9, QHeaderView::ResizeToContents);
+    m_tabla->horizontalHeader()->setSectionResizeMode(10, QHeaderView::ResizeToContents);
     m_tabla->setSelectionBehavior(QAbstractItemView::SelectRows);
     m_tabla->setEditTriggers(QAbstractItemView::NoEditTriggers);
     m_tabla->setAlternatingRowColors(true);
@@ -97,6 +98,7 @@ void DashboardView::slotAgregarFila(const QString& id,
                                     const QString& tipo,
                                     const QString& estado,
                                     double peso,
+                                    double volumen,
                                     const QString& origen,
                                     const QString& destino,
                                     const QString& vehiculo,
@@ -123,22 +125,23 @@ void DashboardView::slotAgregarFila(const QString& id,
     m_tabla->setItem(fila, 1, itemCentrado(tipo));
     m_tabla->setItem(fila, 2, itemCentrado(vehiculo));
     m_tabla->setItem(fila, 3, itemCentrado(QString("%1 kg").arg(peso, 0, 'f', 1)));
-    m_tabla->setItem(fila, 4, new QTableWidgetItem(origen));
-    m_tabla->setItem(fila, 5, new QTableWidgetItem(destino));
-    m_tabla->setItem(fila, 6, itemCentrado(distancia > 0.0 ? QString("%1 km").arg(distancia, 0, 'f', 1) : "-"));
+    m_tabla->setItem(fila, 4, itemCentrado(QString("%1 m³").arg(volumen, 0, 'f', 3)));
+    m_tabla->setItem(fila, 5, new QTableWidgetItem(origen));
+    m_tabla->setItem(fila, 6, new QTableWidgetItem(destino));
+    m_tabla->setItem(fila, 7, itemCentrado(distancia > 0.0 ? QString("%1 km").arg(distancia, 0, 'f', 1) : "-"));
     
     // Costo en Soles resaltado
     auto itemCosto = itemCentrado(QString("S/. %1").arg(costo, 0, 'f', 2));
     itemCosto->setFont(QFont("Segoe UI", 9, QFont::Bold));
-    m_tabla->setItem(fila, 7, itemCosto);
+    m_tabla->setItem(fila, 8, itemCosto);
 
-    m_tabla->setItem(fila, 8, itemCentrado(estado));
+    m_tabla->setItem(fila, 9, itemCentrado(estado));
 
     auto btnCancelar = new QPushButton("Cancelar", this);
     btnCancelar->setStyleSheet("background-color: #EF5350; color: white; border-radius: 3px; padding: 2px 8px;");
     btnCancelar->setProperty("pedidoId", id);
     connect(btnCancelar, &QPushButton::clicked, this, &DashboardView::onBtnCancelarClicked);
-    m_tabla->setCellWidget(fila, 9, btnCancelar);
+    m_tabla->setCellWidget(fila, 10, btnCancelar);
 
     colorearFila(fila, estado);
     m_lblConteo->setText(QString("Pedidos registrados: %1").arg(m_tabla->rowCount()));
@@ -153,7 +156,7 @@ void DashboardView::slotActualizarEstado(const QString& id, const QString& nuevo
     for (int row = 0; row < m_tabla->rowCount(); ++row) {
         auto item = m_tabla->item(row, 0);
         if (item && item->text() == id) {
-            if (auto itemEstado = m_tabla->item(row, 8)) {
+            if (auto itemEstado = m_tabla->item(row, 9)) {
                 itemEstado->setText(nuevoEstado);
             }
             colorearFila(row, nuevoEstado);
@@ -162,7 +165,7 @@ void DashboardView::slotActualizarEstado(const QString& id, const QString& nuevo
             if (nuevoEstado.contains("COMPLETADO", Qt::CaseInsensitive) ||
                 nuevoEstado.contains("CANCELADO", Qt::CaseInsensitive) ||
                 nuevoEstado.contains("FALLIDO", Qt::CaseInsensitive)) {
-                if (auto btn = qobject_cast<QPushButton*>(m_tabla->cellWidget(row, 9))) {
+                if (auto btn = qobject_cast<QPushButton*>(m_tabla->cellWidget(row, 10))) {
                     btn->setEnabled(false);
                     btn->setStyleSheet("background-color: #B0BEC5; color: white; border-radius: 3px; padding: 2px 8px;");
                 }
@@ -240,7 +243,7 @@ void DashboardView::slotExportarCsv() {
     out.setGenerateByteOrderMark(true);
 
     // Encabezados CSV
-    out << "ID Pedido,Tipo,Vehiculo Requerido,Peso (kg),Origen,Destino,Distancia (km),Costo (S/.),Estado\n";
+    out << "ID Pedido,Tipo,Vehiculo Requerido,Peso (kg),Volumen (m3),Origen,Destino,Distancia (km),Costo (S/.),Estado\n";
 
     for (int r = 0; r < m_tabla->rowCount(); ++r) {
         QStringList filaValores;

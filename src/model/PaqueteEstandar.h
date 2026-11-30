@@ -13,7 +13,8 @@ public:
                     const std::string& descripcion,
                     double pesoKg,
                     const std::string& direccionDestino,
-                    int diasEntrega = 3);
+                    int diasEntrega = 3,
+                    double volumenM3 = 0.01);
 
     int         calcularPrioridad()      const override;
     std::string getTipo()                const override;

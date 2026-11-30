@@ -27,7 +27,8 @@ public:
     Paquete(const std::string& id,
             const std::string& descripcion,
             double pesoKg,
-            const std::string& direccionDestino);
+            const std::string& direccionDestino,
+            double volumenM3 = 0.01);
 
     virtual ~Paquete() = default;
 
@@ -52,12 +53,14 @@ public:
     const std::string& getId()               const { return m_id; }
     const std::string& getDescripcion()      const { return m_descripcion; }
     double             getPesoKg()           const { return m_pesoKg; }
+    double             getVolumenM3()        const { return m_volumenM3; }
     const std::string& getDireccionDestino() const { return m_direccionDestino; }
     EstadoPaquete      getEstado()           const { return m_estado; }
 
     // ── Setters ──────────────────────────────────────────────────────
-    void setEstado(EstadoPaquete estado) { m_estado = estado; }
-    void setDireccionDestino(const std::string& dir) { m_direccionDestino = dir; }
+    void setEstado(EstadoPaquete estado)            { m_estado = estado; }
+    void setDireccionDestino(const std::string& dir){ m_direccionDestino = dir; }
+    void setVolumenM3(double vol)                   { m_volumenM3 = vol; }
 
     std::string getEstadoStr() const;
 
@@ -65,6 +68,7 @@ protected:
     std::string   m_id;
     std::string   m_descripcion;
     double        m_pesoKg;
+    double        m_volumenM3{0.01};
     std::string   m_direccionDestino;
     EstadoPaquete m_estado { EstadoPaquete::PENDIENTE };
 };

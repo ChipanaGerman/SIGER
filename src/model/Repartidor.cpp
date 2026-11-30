@@ -17,7 +17,9 @@ Repartidor::Repartidor(const std::string& id,
 bool Repartidor::asignarPedido(std::shared_ptr<Pedido> pedido) {
     if (!pedido) return false;
     // Verificar que el vehículo puede cargar el peso del paquete
-    if (m_vehiculo && !m_vehiculo->puedeCargar(pedido->getPaquete()->getPesoKg())) {
+    if (m_vehiculo && !m_vehiculo->puedeCargar(
+            pedido->getPaquete()->getPesoKg(),
+            pedido->getPaquete()->getVolumenM3())) {
         return false;
     }
     m_pedidosPendientes.push_back(std::move(pedido));

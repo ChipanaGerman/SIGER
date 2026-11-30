@@ -6,8 +6,8 @@
 
 namespace siger {
 
-Camion::Camion(const std::string& id, const std::string& placa, double capacidadKg)
-    : Vehiculo(id, placa, capacidadKg, 30.0)  // velocidad promedio camión: 30 km/h
+Camion::Camion(const std::string& id, const std::string& placa, double capacidadKg, double capacidadVolumenM3)
+    : Vehiculo(id, placa, capacidadKg, 30.0, capacidadVolumenM3)  // velocidad promedio camión: 30 km/h
 {}
 
 double Camion::calcularCosto(double distanciaKm, double pesoKg) const {
@@ -25,7 +25,7 @@ double Camion::calcularTiempoEntrega(double distanciaKm) const {
 std::string Camion::getDescripcion() const {
     std::ostringstream oss;
     oss << "🚛  Camion [" << m_placa << "]"
-        << " | Cap: " << m_capacidadKg << " kg"
+        << " | Cap: " << m_capacidadKg << " kg / " << m_capacidadVolumenM3 << " m³"
         << " | Vel: " << m_velocidadKmh << " km/h"
         << " | Tarifa: S/." << TARIFA_BASE << " + S/." << TARIFA_KM << "/km";
     return oss.str();
