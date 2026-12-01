@@ -16,6 +16,7 @@ set(MODEL_SOURCES
     src/model/Moto.cpp
     src/model/Auto.cpp
     src/model/Camion.cpp
+    src/model/Dron.cpp
     src/model/Paquete.cpp
     src/model/PaqueteEstandar.cpp
     src/model/PaqueteFragil.cpp

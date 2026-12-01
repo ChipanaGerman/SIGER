@@ -305,7 +305,11 @@ void MapaView::animarEntrega(const QString& idPedido,
     QColor colorMovil(230, 81, 0);       // Naranja intenso
     QString icono = "🚗";
 
-    if (tipoVehiculo.contains("Moto", Qt::CaseInsensitive)) {
+    if (tipoVehiculo.contains("Dron", Qt::CaseInsensitive)) {
+        colorRuta = QColor(0, 229, 255, 240);   // Cyan eléctrico de vuelo aéreo
+        colorMovil = QColor(0, 184, 212);       // Turquesa / Cyan profundo
+        icono = "🛸";
+    } else if (tipoVehiculo.contains("Moto", Qt::CaseInsensitive)) {
         colorRuta = QColor(2, 136, 209, 235);  // Celeste brillante
         colorMovil = QColor(1, 87, 155);       // Azul oscuro
         icono = "🏍️";
@@ -335,7 +339,9 @@ void MapaView::animarEntrega(const QString& idPedido,
     if (distKm <= 0.2) distKm = 2.0;
 
     double segs = 4.0;
-    if (tipoVehiculo.contains("Moto", Qt::CaseInsensitive)) {
+    if (tipoVehiculo.contains("Dron", Qt::CaseInsensitive)) {
+        segs = 2.5 + distKm * 0.6;
+    } else if (tipoVehiculo.contains("Moto", Qt::CaseInsensitive)) {
         segs = 4.0 + distKm * 1.0;
     } else if (tipoVehiculo.contains("Camion", Qt::CaseInsensitive) || tipoVehiculo.contains("Camión", Qt::CaseInsensitive)) {
         segs = 6.0 + distKm * 1.6;
@@ -344,7 +350,8 @@ void MapaView::animarEntrega(const QString& idPedido,
     }
 
     // Total de frames esperados en la animación gráfica (a 30ms/frame), sincronizados con factor de velocidad y tráfico
-    double duracionSegs = segs * m_factorVelocidad * m_factorTrafico;
+    double traficoEfectivo = tipoVehiculo.contains("Dron", Qt::CaseInsensitive) ? 1.0 : m_factorTrafico;
+    double duracionSegs = segs * m_factorVelocidad * traficoEfectivo;
     double totalFrames = (duracionSegs * 1000.0) / 30.0;
     double velPxPorFrame = (totalFrames > 1.0) ? (distTotal / totalFrames) : 2.0;
 

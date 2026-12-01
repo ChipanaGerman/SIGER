@@ -13,6 +13,7 @@
 
 #include "Auto.h"
 #include "Camion.h"
+#include "Dron.h"
 #include "Moto.h"
 #include "Vehiculo.h"
 
@@ -145,6 +146,35 @@ public:
     /**
      * @brief Devuelve el tipo de vehículo producido.
      * @return "Camion"
+     */
+    std::string getTipoVehiculo() const override;
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Concrete Factory: DronFactory
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * @brief Fábrica concreta que produce instancias de @c Dron.
+ */
+class DronFactory final : public VehiculoFactory {
+public:
+    /**
+     * @brief Crea un nuevo Dron.
+     * @param id          Identificador único.
+     * @param placa       Matrícula / serie aérea del dron.
+     * @param capacidadKg Capacidad máxima de carga en kg (default 3.0 kg).
+     * @param capacidadVolumenM3 Capacidad en m³ (default 0.008 m³ = 8 L).
+     * @return shared_ptr<Vehiculo> apuntando a una instancia Dron.
+     */
+    std::shared_ptr<Vehiculo> crearVehiculo(
+        const std::string& id,
+        const std::string& placa,
+        double             capacidadKg,
+        double             capacidadVolumenM3 = -1.0) const override;
+
+    /**
+     * @brief Devuelve "Dron".
      */
     std::string getTipoVehiculo() const override;
 };

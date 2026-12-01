@@ -28,13 +28,15 @@ int main(int argc, char* argv[]) {
     FactoriaVehiculos::registrar("Moto",   std::make_unique<MotoFactory>());
     FactoriaVehiculos::registrar("Auto",   std::make_unique<AutoFactory>());
     FactoriaVehiculos::registrar("Camion", std::make_unique<CamionFactory>());
+    FactoriaVehiculos::registrar("Dron",   std::make_unique<DronFactory>());
 
-    // Crear flota inicial usando Factory Method (Motos, Autos y Camiones)
+    // Crear flota inicial usando Factory Method (Drones, Motos, Autos y Camiones)
     auto moto1   = FactoriaVehiculos::crear("Moto",   "V-01", "MTO-501", 15.0);
     auto moto2   = FactoriaVehiculos::crear("Moto",   "V-02", "MTO-502", 15.0);
     auto auto1   = FactoriaVehiculos::crear("Auto",   "V-03", "AUT-701", 100.0);
     auto auto2   = FactoriaVehiculos::crear("Auto",   "V-04", "AUT-702", 100.0);
     auto camion1 = FactoriaVehiculos::crear("Camion", "V-05", "CAM-901", 2000.0);
+    auto dron1   = FactoriaVehiculos::crear("Dron",   "V-06", "DRN-101", 3.0, 0.008);
 
     // 2. Crear Repartidores con sus respectivos vehículos
     auto rep1 = std::make_shared<Repartidor>("R-101", "Carlos Quispe (Moto 1)", moto1);
@@ -42,6 +44,7 @@ int main(int argc, char* argv[]) {
     auto rep3 = std::make_shared<Repartidor>("R-103", "María Flores (Auto 1)",  auto1);
     auto rep4 = std::make_shared<Repartidor>("R-104", "Jorge Ramos (Auto 2)",   auto2);
     auto rep5 = std::make_shared<Repartidor>("R-105", "Pedro Mamani (Camión)",  camion1);
+    auto rep6 = std::make_shared<Repartidor>("R-106", "Dron Autónomo (AirExpress)", dron1);
 
     // 3. Crear Estructuras del Modelo
     auto gestorPedidos = std::make_shared<GestorPedidos>();
@@ -54,6 +57,7 @@ int main(int argc, char* argv[]) {
     simulador->agregarRepartidor(rep3);
     simulador->agregarRepartidor(rep4);
     simulador->agregarRepartidor(rep5);
+    simulador->agregarRepartidor(rep6);
 
     auto generador = std::make_shared<GeneradorEventos>(gestorPedidos, 2500);
 

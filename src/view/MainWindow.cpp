@@ -302,6 +302,8 @@ void MainWindow::slotGenerarLoteDemo(int cantidad) {
     };
 
     const std::vector<PlantillaPedido> plantillas = {
+        { "Suero antiofídico y hemoderivados urgentes", 1.5, 0.004, "Dron", true },
+        { "Muestras biológicas para laboratorio UNSA", 0.8, 0.002, "Dron", true },
         { "Insumos médicos y vacunas urgentes", 2.5, 0.008, "Moto", true },
         { "Documentos notariales y contratos", 1.2, 0.003, "Moto", false },
         { "Medicinas para Hospital Honorio Delgado", 3.0, 0.010, "Moto", true },
@@ -356,7 +358,7 @@ void MainWindow::slotGenerarLoteDemo(int cantidad) {
     statusBar()->showMessage(QString("🎲 Lote demo de %1 pedidos generado exitosamente. ¡Listos para iniciar!").arg(totalRegistrados), 5000);
     QMessageBox::information(this, "Lote Demo Generado",
         QString("<b>Se han generado %1 pedidos de demostración en Arequipa</b><br><br>"
-                "• Los pedidos abarcan Motos, Autos y Camiones de forma equilibrada.<br>"
+                "• Los pedidos abarcan Drones, Motos, Autos y Camiones de forma equilibrada.<br>"
                 "• Rutas viales reales OSRM y tarifas calculadas con el patrón Strategy.<br>"
                 "• Pulsa <b>▶ Iniciar Simulación</b> para ver el despacho concurrente.").arg(totalRegistrados));
 }

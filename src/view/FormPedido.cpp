@@ -101,6 +101,7 @@ void FormPedido::setupUi() {
     formLayout->addRow("Distancia Est.:", m_spnDistancia);
 
     m_cmbVehiculo = new QComboBox(this);
+    m_cmbVehiculo->addItem("Dron Aéreo (hasta 3kg / 0.008m³)");
     m_cmbVehiculo->addItem("Moto (hasta 15kg / 0.04m³)");
     m_cmbVehiculo->addItem("Auto (hasta 100kg / 0.40m³)");
     m_cmbVehiculo->addItem("Camión (hasta 2000kg / 8.00m³)");
@@ -110,26 +111,30 @@ void FormPedido::setupUi() {
     m_lblCosto->setStyleSheet("font-weight: bold; font-size: 14px; color: #2E7D32; background: #E8F5E9; padding: 4px 8px; border-radius: 4px;");
     formLayout->addRow("Tarifa Estimada:", m_lblCosto);
 
-    // Sugerir el vehículo óptimo según el peso y el volumen del paquete (ej. 15 kg plumas -> Auto)
+    // Sugerir el vehículo óptimo según el peso, volumen y tipo de paquete (Dron, Moto, Auto, Camión)
     auto sugerirVehiculo = [this]() {
         double valPeso = m_spnPeso->value();
         double valVol  = m_spnVolumen->value();
+        bool esFragil  = m_cmbTipo->currentText().contains("Frágil", Qt::CaseInsensitive);
+
         if (valPeso > 100.0 || valVol > 0.40) {
-            m_cmbVehiculo->setCurrentIndex(2); // Camión (hasta 2000kg / 8.00m³)
+            m_cmbVehiculo->setCurrentIndex(3); // Camión (hasta 2000kg / 8.00m³)
         } else if (valPeso > 15.0 || valVol > 0.04) {
-            m_cmbVehiculo->setCurrentIndex(1); // Auto (hasta 100kg / 0.40m³)
+            m_cmbVehiculo->setCurrentIndex(2); // Auto (hasta 100kg / 0.40m³)
+        } else if (valPeso <= 3.0 && valVol <= 0.008 && esFragil) {
+            m_cmbVehiculo->setCurrentIndex(0); // Dron Aéreo para paquetes médicos/frágiles ultraligeros
         } else {
-            m_cmbVehiculo->setCurrentIndex(0); // Moto (hasta 15kg / 0.04m³)
+            m_cmbVehiculo->setCurrentIndex(1); // Moto (hasta 15kg / 0.04m³)
         }
         actualizarEstimaciones();
     };
 
     connect(m_spnPeso, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, sugerirVehiculo);
     connect(m_spnVolumen, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, sugerirVehiculo);
+    connect(m_cmbTipo, &QComboBox::currentTextChanged, this, sugerirVehiculo);
 
     connect(m_cmbOrigen, &QComboBox::currentTextChanged, this, &FormPedido::actualizarEstimaciones);
     connect(m_cmbDestino, &QComboBox::currentTextChanged, this, &FormPedido::actualizarEstimaciones);
-    connect(m_cmbTipo, &QComboBox::currentTextChanged, this, &FormPedido::actualizarEstimaciones);
     connect(m_spnDistancia, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, [this]() {
         // Recalcular costo si el usuario altera manualmente la distancia
         bool esFragil = m_cmbTipo->currentText().contains("Frágil", Qt::CaseInsensitive);

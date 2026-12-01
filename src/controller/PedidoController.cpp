@@ -132,6 +132,16 @@ void PedidoController::slotAgregarPedido(const QString& tipo,
         tipoVehiculo.contains("Cualquiera", Qt::CaseInsensitive) ||
         tipoVehiculo.contains("Flexible", Qt::CaseInsensitive)) {
         vehiculoReq = ""; // Flexible: cualquier vehículo con capacidad suficiente puede transportarlo
+    } else if (tipoVehiculo.contains("Dron", Qt::CaseInsensitive)) {
+        if (peso > 100.0 || volumen > 0.40) {
+            vehiculoReq = "Camion";
+        } else if (peso > 15.0 || volumen > 0.04) {
+            vehiculoReq = "Auto";
+        } else if (peso > 3.0 || volumen > 0.008) {
+            vehiculoReq = "Moto";
+        } else {
+            vehiculoReq = "Dron";
+        }
     } else if (tipoVehiculo.contains("Moto", Qt::CaseInsensitive)) {
         if (peso > 100.0 || volumen > 0.40) {
             vehiculoReq = "Camion";

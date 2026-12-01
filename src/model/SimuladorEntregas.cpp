@@ -216,7 +216,9 @@ void SimuladorEntregas::hiloRepartidor(std::shared_ptr<Repartidor> rep) {
             if (distKm <= 0.2) distKm = 2.0;
 
             double segs = 4.0;
-            if (tipoVehiculo == "Moto") {
+            if (tipoVehiculo == "Dron") {
+                segs = 2.5 + distKm * 0.6; // Vuelo aéreo directo de alta velocidad (80 km/h)
+            } else if (tipoVehiculo == "Moto") {
                 segs = 4.0 + distKm * 1.0;
             } else if (tipoVehiculo == "Camion" || tipoVehiculo == "Camión") {
                 segs = 6.0 + distKm * 1.6;
@@ -228,7 +230,8 @@ void SimuladorEntregas::hiloRepartidor(std::shared_ptr<Repartidor> rep) {
             // y se asienta visualmente antes de emitir la finalización del pedido
             int duracionBaseMs = static_cast<int>((segs + 0.4) * 1000.0);
             double factorVelocidad = static_cast<double>(m_velocidadSimulacion) / 1000.0;
-            double factorTrafico = m_factorTrafico.load();
+            // Los drones vuelan en espacio aéreo libre sin verse afectados por congestión vial
+            double factorTrafico = (tipoVehiculo == "Dron") ? 1.0 : m_factorTrafico.load();
             int duracionMs = (m_velocidadSimulacion < 100)
                              ? 10
                              : std::max(60, static_cast<int>(duracionBaseMs * factorVelocidad * factorTrafico));

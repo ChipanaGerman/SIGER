@@ -14,6 +14,8 @@
 #include "Moto.h"
 #include "Auto.h"
 #include "Camion.h"
+#include "Dron.h"
+#include "VehiculoFactory.h"
 #include "Paquete.h"
 #include "PaqueteEstandar.h"
 #include "PaqueteFragil.h"
@@ -239,6 +241,48 @@ void test_capacidad_volumen_plumas() {
     ASSERT_TRUE(asignadoAuto, "Repartidor con Auto asigna con éxito el pedido de plumas");
 }
 
+// ── Test 8: Extensibilidad con Dron (Open-Closed Principle GoF) ──────
+void test_extension_dron_ocp() {
+    std::cout << "\n=== Test: Extensibilidad Dron (Open-Closed Principle) ===\n";
+
+    // 1. Registro y creación con Factory Method
+    FactoriaVehiculos::registrarDefaults();
+    ASSERT_TRUE(FactoriaVehiculos::tieneRegistro("Dron"), "Fábrica de Dron registrada en FactoriaVehiculos");
+
+    auto vehiculo = FactoriaVehiculos::crear("Dron", "D-01", "DRN-900", 3.0, 0.008);
+    ASSERT_EQ(vehiculo->getTipo(), "Dron", "getTipo() retorna 'Dron'");
+    ASSERT_EQ(vehiculo->getCapacidadKg(), 3.0, "Capacidad de peso del Dron es 3.0 kg");
+    ASSERT_EQ(vehiculo->getCapacidadVolumenM3(), 0.008, "Capacidad de volumen del Dron es 0.008 m³ (8L)");
+
+    // 2. Velocidad de vuelo y tiempo de entrega (80 km/h)
+    double tEntrega = vehiculo->calcularTiempoEntrega(10.0);
+    // 10 km a 80 km/h = 7.5 minutos
+    ASSERT_NEAR(tEntrega, 7.5, 0.01, "Tiempo de vuelo 10 km a 80 km/h es 7.5 min");
+
+    // 3. Capacidades y límites de carga
+    ASSERT_TRUE(vehiculo->puedeCargar(1.5, 0.004), "Dron puede cargar muestra médica de 1.5 kg / 0.004 m³");
+    ASSERT_TRUE(!vehiculo->puedeCargar(5.0, 0.004), "Dron RECHAZA paquete de 5.0 kg (> 3.0 kg cap)");
+    ASSERT_TRUE(!vehiculo->puedeCargar(1.5, 0.020), "Dron RECHAZA paquete de 0.020 m³ (> 0.008 m³ cap)");
+
+    // 4. Downcasting seguro y atributos específicos de aeronave
+    auto dron = std::dynamic_pointer_cast<Dron>(vehiculo);
+    ASSERT_TRUE(dron != nullptr, "Downcast seguro a clase concreta Dron exitoso");
+    ASSERT_EQ(dron->getAltitudVueloM(), 80.0, "Altitud de vuelo predeterminada es 80 metros");
+    ASSERT_EQ(dron->getBateriaPct(), 100, "Batería inicial al 100%");
+    dron->setBateriaPct(85);
+    ASSERT_EQ(dron->getBateriaPct(), 85, "Actualización de batería funciona");
+
+    // 5. Integración con Repartidor y Pedido exclusivo de Dron
+    auto repDron = std::make_shared<Repartidor>("R-DRN", "Agente Dron Autónomo", dron);
+    auto paqVacuna = std::make_shared<PaqueteFragil>("PAQ-VAC", "Vacuna urgente", 1.2, "Hospital Goyeneche", 1500.0, 0.003);
+    auto pedDron = std::make_shared<Pedido>("PED-AIR-1", paqVacuna, "Plaza de Armas", "Hospital Goyeneche", 3.2, "Dron");
+
+    ASSERT_EQ(pedDron->getTipoVehiculoRequerido(), "Dron", "Pedido requiere vehículo 'Dron'");
+    ASSERT_TRUE(pedDron->esCompatibleCon("Dron", 3.0, 0.008), "Pedido es compatible con Dron");
+    ASSERT_TRUE(repDron->asignarPedido(pedDron), "Repartidor Dron recibe y asigna exitosamente el pedido");
+    ASSERT_EQ(repDron->getEstado(), EstadoRepartidor::EN_REPARTO, "Estado pasa a EN_REPARTO");
+}
+
 // ── Main ─────────────────────────────────────────────────────────────
 int main() {
     std::cout << "╔══════════════════════════════════════════╗\n";
@@ -252,6 +296,7 @@ int main() {
     test_prioridad_urgente();
     test_estrategias_tarifa_strategy();
     test_capacidad_volumen_plumas();
+    test_extension_dron_ocp();
 
     std::cout << "\n────────────────────────────────────────────\n";
     std::cout << "Resultados: " << testsPasados << " pasados, "

@@ -99,6 +99,31 @@ std::string CamionFactory::getTipoVehiculo() const
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// DronFactory
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * @brief Crea un nuevo Dron con los parámetros dados.
+ */
+std::shared_ptr<Vehiculo> DronFactory::crearVehiculo(
+    const std::string& id,
+    const std::string& placa,
+    double             capacidadKg,
+    double             capacidadVolumenM3) const
+{
+    double vol = (capacidadVolumenM3 > 0.0) ? capacidadVolumenM3 : 0.008;
+    return std::make_shared<Dron>(id, placa, capacidadKg, vol);
+}
+
+/**
+ * @brief Devuelve "Dron".
+ */
+std::string DronFactory::getTipoVehiculo() const
+{
+    return "Dron";
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // FactoriaVehiculos — Registry
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -151,6 +176,9 @@ void FactoriaVehiculos::registrarDefaults()
     }
     if (s_registro.find("Camion") == s_registro.end()) {
         s_registro["Camion"] = std::make_unique<CamionFactory>();
+    }
+    if (s_registro.find("Dron") == s_registro.end()) {
+        s_registro["Dron"] = std::make_unique<DronFactory>();
     }
 }
 

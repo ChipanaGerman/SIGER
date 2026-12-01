@@ -44,6 +44,7 @@ void FlotaView::setupUi() {
     crearTarjeta("R-103", "María Flores (Auto 1)",  "Auto",   "AUT-701", 100.0,  0.40, "🚗");
     crearTarjeta("R-104", "Jorge Ramos (Auto 2)",   "Auto",   "AUT-702", 100.0,  0.40, "🚗");
     crearTarjeta("R-105", "Pedro Mamani (Camión)",  "Camion", "CAM-901", 2000.0, 8.00, "🚚");
+    crearTarjeta("R-106", "Dron Autónomo (AirExpress)", "Dron", "DRN-101", 3.0, 0.008, "🛸");
 
     int fila = 0;
     int col = 0;
