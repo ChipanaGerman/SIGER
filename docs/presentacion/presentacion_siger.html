@@ -396,14 +396,14 @@
 
         <div class="g4" style="max-width:680px; margin:0 auto;">
           <div class="tile"><div class="val">5</div><div class="lbl">Patrones GoF</div></div>
-          <div class="tile"><div class="val">94</div><div class="lbl">Pruebas Unitarias</div></div>
+          <div class="tile"><div class="val">119</div><div class="lbl">Pruebas Unitarias</div></div>
           <div class="tile"><div class="val">870</div><div class="lbl">Rutas Viales AQP</div></div>
           <div class="tile"><div class="val c-green">100%</div><div class="lbl">Test Pass Rate</div></div>
         </div>
       </div>
 
       <aside class="notes">
-        Presentación del equipo y del proyecto SIGER. Sistema desarrollado en C++17 y Qt6 con concurrencia multihilo, 5 patrones GoF, enrutamiento real por calles de Arequipa usando OSRM.
+        Presentación del equipo y del proyecto SIGER. Sistema desarrollado en C++17 y Qt6 con 6 hilos concurrentes (Dron, Motos, Autos, Camión), validación por peso y volumen (m³), 5 patrones GoF, enrutamiento real por calles de Arequipa usando OSRM y 119 pruebas unitarias.
       </aside>
     </section>
 
@@ -422,17 +422,17 @@
           <div class="card card-red fragment fade-up" style="margin-bottom:0.7em;">
             <div class="txt-sm fw7 c-red" style="margin-bottom:0.4em;">⚠️ El Problema — Gestión de Delivery Urbano</div>
             <ul style="margin:0; padding-left:1.1em;" class="txt-sm">
-              <li>Asignación <strong>manual</strong> de repartidores sin optimización.</li>
-              <li>Sin visibilidad en tiempo real del estado de la flota.</li>
-              <li>Pedidos simultáneos compiten sin priorización por tipo de vehículo.</li>
+              <li>Asignación <strong>manual</strong> de repartidores sin optimizar flota ni rutas.</li>
+              <li>Cargas de <strong>baja densidad y alto volumen</strong> (ej. 15 kg de plumas) no caben en moto aunque cumplan en peso.</li>
+              <li>Envíos urgentes médicos bloqueados por congestión vehicular terrestre.</li>
             </ul>
           </div>
           <div class="card card-blue fragment fade-up">
             <div class="txt-sm fw7 c-blue" style="margin-bottom:0.4em;">✅ SIGER — Lo que implementamos</div>
             <ul style="margin:0; padding-left:1.1em;" class="txt-sm">
-              <li>Asignación automática según tipo de vehículo y peso del paquete.</li>
-              <li>Simulación multihilo real: <strong>un hilo por repartidor</strong>.</li>
-              <li>Rutas por calles reales de Arequipa — 870 rutas viales OSRM offline.</li>
+              <li>Validación dual de <strong>peso (kg) + volumen (m³)</strong> y peso facturable.</li>
+              <li>Flota multimodal en <strong>6 hilos reales</strong>: <strong>Dron aéreo (80 km/h)</strong> exento de tráfico, Motos, Autos y Camión.</li>
+              <li>870 rutas viales reales de Arequipa (OSRM offline).</li>
             </ul>
           </div>
         </div>
@@ -450,7 +450,7 @@
       </div>
 
       <aside class="notes">
-        El problema es la gestión ineficiente de pedidos simultáneos. SIGER lo resuelve con concurrencia real y rutas viales reales de Arequipa.
+        El problema es la gestión ineficiente de pedidos simultáneos. Incorporamos dos mejoras clave tras la retroalimentación docente: control volumétrico (m³) para casos como 15 kg de plumas y extensión aérea con Drones autónomos exentos de tráfico.
       </aside>
     </section>
 
@@ -467,7 +467,7 @@
       <div class="mvc fragment fade-up" style="margin-bottom:0.8em;">
         <div class="mvc-col mvc-m">
           <div class="mvc-label c-green">🗄️ MODELO</div>
-          <div class="mvc-items">GestorPedidos<br>SimuladorEntregas<br>Cola&lt;T&gt; · Repositorio&lt;T&gt;</div>
+          <div class="mvc-items">Vehiculo · Dron · Pedido<br>SimuladorEntregas (6 hilos)<br>Cola&lt;T&gt; · Repositorio&lt;T&gt;</div>
         </div>
         <div style="display:flex;align-items:center;padding:0 8px;color:var(--gray3);font-size:1.1em;">⟷</div>
         <div class="mvc-col mvc-c">
@@ -477,7 +477,7 @@
         <div style="display:flex;align-items:center;padding:0 8px;color:var(--gray3);font-size:1.1em;">⟷</div>
         <div class="mvc-col mvc-v">
           <div class="mvc-label c-purple">🖥️ VISTA</div>
-          <div class="mvc-items">MainWindow · MapaView<br>DashboardView · FlotaView<br>EstadisticasView</div>
+          <div class="mvc-items">MainWindow · MapaView<br>DashboardView (11 cols) · FlotaView<br>FormPedido (Peso + Vol m³)</div>
         </div>
       </div>
 
@@ -512,12 +512,12 @@
           <div class="txt-xs c-muted fw7" style="text-transform:uppercase;letter-spacing:.07em;margin-bottom:.4em;">Métricas del Proyecto</div>
           <div style="display:flex;flex-direction:column;gap:.35em;">
             <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:.45em 1em;">
-              <span class="txt-xs c-muted">Archivos fuente C++</span>
-              <span class="txt-sm fw7 c-blue">57</span>
+              <span class="txt-xs c-muted">Archivos fuente y test C++</span>
+              <span class="txt-sm fw7 c-blue">59</span>
             </div>
             <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:.45em 1em;">
               <span class="txt-xs c-muted">Líneas de código efectivo</span>
-              <span class="txt-sm fw7 c-blue">5,333</span>
+              <span class="txt-sm fw7 c-blue">6,249</span>
             </div>
             <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:.45em 1em;">
               <span class="txt-xs c-muted">Nodos metropolitanos AQP</span>
@@ -532,7 +532,7 @@
       </div>
 
       <aside class="notes">
-        Arquitectura MVC estricta. El modelo no sabe nada de la vista. Los controladores usan señales y slots de Qt para propagar cambios.
+        Arquitectura MVC estricta con 59 archivos y más de 6,200 líneas. El modelo no sabe nada de la vista. Las vistas reflejan la nueva columna de volumen (m³) y la tarjeta de Dron autónomo en tiempo real.
       </aside>
     </section>
 
@@ -542,74 +542,66 @@
     <section data-transition="slide">
       <div class="slide-header">
         <div class="slide-num" style="background:var(--amber);">04</div>
-        <h2>POO Avanzada — Jerarquías Polimórficas</h2>
+        <h2>POO Avanzada, Volumen y Principio Open-Closed</h2>
       </div>
       <div class="divider" style="background:linear-gradient(90deg,var(--amber),rgba(217,119,6,0.1));"></div>
 
       <div class="g2">
         <div>
-          <div class="txt-xs c-muted fw7" style="text-transform:uppercase;letter-spacing:.07em;margin-bottom:.4em;">Jerarquía de Vehículos</div>
-          <div class="card" style="padding:.9em 1.1em; margin-bottom:.5em;">
+          <div class="txt-xs c-muted fw7" style="text-transform:uppercase;letter-spacing:.07em;margin-bottom:.4em;">Jerarquía Polimórfica Extendida</div>
+          <div class="card" style="padding:.85em 1.1em; margin-bottom:.5em;">
             <div class="tree">
               <div class="t-abs">🚗 Vehiculo &lt;abstracta&gt;</div>
               <div style="padding-left:.8em; margin-top:.2em;">
-                <div>├── <span class="t-con">🏍️ Moto</span>  <span class="t-muted">– 15 kg · 60 km/h</span></div>
-                <div>├── <span class="t-con">🚙 Auto</span>  <span class="t-muted">– 100 kg · 50 km/h</span></div>
-                <div>└── <span class="t-con">🚛 Camion</span> <span class="t-muted">– 2000 kg · 40 km/h</span></div>
+                <div>├── <span class="t-con" style="color:var(--purple);">🛸 Dron</span>   <span class="t-muted">– 3 kg · 0.008 m³ · 80 km/h (OCP)</span></div>
+                <div>├── <span class="t-con">🏍️ Moto</span>   <span class="t-muted">– 15 kg · 0.04 m³ · 60 km/h</span></div>
+                <div>├── <span class="t-con">🚙 Auto</span>   <span class="t-muted">– 100 kg · 0.40 m³ · 50 km/h</span></div>
+                <div>└── <span class="t-con">🚛 Camion</span> <span class="t-muted">– 2000 kg · 8.00 m³ · 40 km/h</span></div>
               </div>
-              <div class="t-abs" style="margin-top:.5em;">📦 Paquete &lt;abstracta&gt;</div>
+              <div class="t-abs" style="margin-top:.45em;">📦 Paquete &lt;abstracta&gt; <span class="t-muted">(pesoKg + volumenM3)</span></div>
               <div style="padding-left:.8em; margin-top:.2em;">
                 <div>├── <span class="t-con">PaqueteEstandar</span></div>
                 <div>└── <span class="t-con">PaqueteFragil</span></div>
               </div>
             </div>
           </div>
-          <div class="card card-amber fragment fade-up" style="padding:.7em 1em;">
-            <div class="txt-xs" style="line-height:1.6;">
-              ✔ <strong>Polimorfismo dinámico</strong> —
-              <span class="mono txt-xxs" style="color:var(--blue);">calcularCosto()</span>,
-              <span class="mono txt-xxs" style="color:var(--blue);">getTipo()</span>,
-              <span class="mono txt-xxs" style="color:var(--blue);">calcularTiempoEntrega()</span><br>
-              ✔ Destructores virtuales — <span class="mono txt-xxs" style="color:var(--blue);">virtual ~Vehiculo() = default</span><br>
-              ✔ Especificadores modernos — <span class="mono txt-xxs" style="color:var(--amber);">override · [[nodiscard]] · = delete</span>
+          <div class="card card-amber fragment fade-up" style="padding:.65em 1em;">
+            <div class="txt-xs" style="line-height:1.55;">
+              ✔ <strong>Principio Open-Closed (OCP):</strong> se añadió <span class="mono txt-xxs" style="color:var(--purple);">Dron</span> sin alterar clases previas<br>
+              ✔ <strong>Sobrecarga dual:</strong> <span class="mono txt-xxs" style="color:var(--blue);">puedeCargar(pesoKg, volumenM3)</span> (15 kg plumas → Auto)<br>
+              ✔ <strong>Polimorfismo + C++17:</strong> <span class="mono txt-xxs" style="color:var(--amber);">virtual ~Vehiculo · override · [[nodiscard]]</span>
             </div>
           </div>
         </div>
 
         <div class="fragment fade-up">
-          <div class="txt-xs c-muted fw7" style="text-transform:uppercase;letter-spacing:.07em;margin-bottom:.4em;">Código Real — Vehiculo.h</div>
+          <div class="txt-xs c-muted fw7" style="text-transform:uppercase;letter-spacing:.07em;margin-bottom:.4em;">Código Real — Vehiculo.h &amp; Dron.h</div>
           <pre><code class="language-cpp">class Vehiculo {
 public:
-  Vehiculo(const std::string& id,
-           const std::string& placa,
-           double capacidadKg,
-           double velocidadKmh);
-
+  Vehiculo(const std::string& id, const std::string& placa,
+           double capacidadKg, double velocidadKmh,
+           double capacidadVolumenM3 = 1.0);
   virtual ~Vehiculo() = default;
 
-  // Funciones virtuales puras
-  virtual double calcularCosto(
-    double distKm, double pesoKg) const = 0;
+  virtual double calcularCosto(double km, double kg) const = 0;
   virtual std::string getTipo() const = 0;
-  virtual double calcularTiempoEntrega(
-    double distKm) const = 0;
+  virtual double calcularTiempoEntrega(double km) const = 0;
 
-  // Con implementación por defecto
+  // Sobrecarga con validación volumétrica (m³)
   virtual bool puedeCargar(double pesoKg) const;
+  virtual bool puedeCargar(double pesoKg, double volM3) const;
+};
 
-  // Encapsulamiento
-  [[nodiscard]] double getCapacidadKg() const;
-
-protected:
-  std::string    m_id, m_placa;
-  double         m_capacidadKg, m_velocidadKmh;
-  EstadoVehiculo m_estado {EstadoVehiculo::DISPONIBLE};
+// Extensión OCP: aeronave autónoma exenta de tráfico
+class Dron : public Vehiculo {
+  double m_altitudVueloM{80.0};
+  int    m_bateriaPct{100};
 };</code></pre>
         </div>
       </div>
 
       <aside class="notes">
-        Vehiculo es abstracta pura. Ningún cliente puede instanciarla directamente. Cada subclase define su propio costo y tiempo de entrega.
+        Vehiculo es abstracta pura. Ahora cada subclase define capacidad en kg y en m³: Dron 3kg/0.008m³, Moto 15kg/0.04m³, Auto 100kg/0.40m³, Camión 2000kg/8.0m³. Un pedido de 15 kg de plumas (0.18 m³) falla en Moto y se deriva al Auto.
       </aside>
     </section>
 
@@ -626,55 +618,48 @@ protected:
       <div class="g2">
         <div>
           <div class="pat" style="border-color:var(--amber);">
-            <div class="pn" style="color:var(--amber);">🏭 Factory Method (Creacional)</div>
-            <div class="pd">Desacopla la <strong>creación</strong> de vehículos de su uso. Ningún componente llama a <span class="mono">new Moto()</span> directamente.</div>
+            <div class="pn" style="color:var(--amber);">🏭 Factory Method + Registry (OCP)</div>
+            <div class="pd">Desacopla la creación de vehículos. Extender a <strong>Drones</strong> solo requirió agregar <span class="mono">DronFactory</span> sin tocar la lógica cliente.</div>
           </div>
-          <pre class="fragment fade-up" style="font-size:0.65em;"><code class="language-cpp">class VehiculoFactory {
+          <pre class="fragment fade-up" style="font-size:0.63em;"><code class="language-cpp">class VehiculoFactory {
 public:
   virtual ~VehiculoFactory() = default;
-  virtual std::unique_ptr&lt;Vehiculo&gt;
-    crear(const std::string& id,
-          const std::string& placa) const = 0;
+  virtual std::shared_ptr&lt;Vehiculo&gt; crearVehiculo(
+    const std::string& id, const std::string& placa,
+    double capKg, double capVolM3 = -1.0) const = 0;
 };
 
-class MotoFactory : public VehiculoFactory {
+class DronFactory final : public VehiculoFactory {
 public:
-  std::unique_ptr&lt;Vehiculo&gt;
-    crear(const std::string& id,
-          const std::string& placa) const override {
-    return std::make_unique&lt;Moto&gt;(id, placa);
+  std::shared_ptr&lt;Vehiculo&gt; crearVehiculo(...) const override {
+    return std::make_shared&lt;Dron&gt;(id, placa, capKg, vol);
   }
 };
-// También: AutoFactory, CamionFactory</code></pre>
+// Registro: MotoFactory, AutoFactory, CamionFactory, DronFactory</code></pre>
         </div>
 
         <div>
           <div class="pat" style="border-color:var(--green);">
-            <div class="pn" style="color:var(--green);">💱 Strategy (Comportamiento)</div>
-            <div class="pd">Calcula la tarifa en tiempo real según el tipo de paquete. Se muestra automáticamente en el formulario de registro.</div>
+            <div class="pn" style="color:var(--green);">💱 Strategy + Peso Facturable (m³)</div>
+            <div class="pd">Evalúa el máximo entre peso físico y peso volumétrico (<span class="mono">vol * 200</span>) para cobrar de forma justa por espacio ocupado.</div>
           </div>
-          <pre class="fragment fade-up" style="font-size:0.65em;"><code class="language-cpp">class IEstrategiaTarifa {
+          <pre class="fragment fade-up" style="font-size:0.63em;"><code class="language-cpp">class IEstrategiaTarifa {
 public:
   virtual ~IEstrategiaTarifa() = default;
-  virtual double calcular(
-    double distKm, double pesoKg) const = 0;
+  virtual double calcularTarifa(
+    double distanciaKm, double pesoKg, bool esFragil) const = 0;
 };
 
-// Frágil: 40% de recargo por manejo especial
-class TarifaFragilStrategy
-    : public IEstrategiaTarifa {
-public:
-  double calcular(double distKm,
-                  double pesoKg) const override {
-    return (distKm * 2.5 + pesoKg * 0.8) * 1.4;
-  }
-};
+// En Pedido &amp; FormPedido: peso facturable logístico
+double pesoFacturable = std::max(pesoKg, volumenM3 * 200.0);
+
+// TarifaFragilStrategy: base S/.7.50 + 1.60/km + seguro S/.5.00
 // También: TarifaEstandarStrategy, TarifaPesadaStrategy</code></pre>
         </div>
       </div>
 
       <aside class="notes">
-        Factory Method desacopla la construcción de objetos de su uso. Strategy permite cambiar el algoritmo de tarifas dinámicamente según el tipo de paquete seleccionado.
+        Factory Method permitió agregar DronFactory limpiamente cumpliendo Open-Closed. Strategy ahora recibe el peso facturable = max(peso, volumen * 200), asegurando tarifas justas para paquetes voluminosos de baja densidad como plumas.
       </aside>
     </section>
 
@@ -750,7 +735,7 @@ private:
       </div>
 
       <aside class="notes">
-        Cola T es nuestra estructura de datos central. extraerSi permite a una Moto extraer solo pedidos de menos de 15 kg sin afectar el orden de los demás. Zero new/delete manuales en toda la lógica de negocio.
+        Cola T es nuestra estructura de datos central. extraerSi permite que cada vehículo filtre los pedidos por su capacidad en kg y en volumen m³ sin alterar el orden FIFO de los demás. Zero new/delete manuales en toda la lógica de negocio.
       </aside>
     </section>
 
@@ -850,33 +835,31 @@ public:
           <div class="pc-arr">→</div>
           <div class="pc-box pc-cons">
             🚚 CONSUMIDORES<br>
-            <span style="font-weight:400;font-size:.85em;">Repartidor × N hilos</span><br>
-            <span class="mono" style="font-size:.8em;color:var(--gray3);">extraerSi(predicado tipo)</span>
+            <span style="font-weight:400;font-size:.85em;">Repartidor × 6 hilos</span><br>
+            <span class="mono" style="font-size:.8em;color:var(--gray3);">esCompatibleCon(tipo, kg, m³)</span>
           </div>
         </div>
       </div>
 
       <div class="g2">
         <div class="fragment fade-up">
-          <pre style="font-size:0.64em;"><code class="language-cpp">void SimuladorEntregas::hiloRepartidor(
+          <pre style="font-size:0.62em;"><code class="language-cpp">void SimuladorEntregas::hiloRepartidor(
     std::shared_ptr&lt;Repartidor&gt; rep) {
-  while (m_corriendo) {
+  const auto tipo  = rep-&gt;getVehiculo()-&gt;getTipo();
+  const double capKg  = rep-&gt;getVehiculo()-&gt;getCapacidadKg();
+  const double capVol = rep-&gt;getVehiculo()-&gt;getCapacidadVolumenM3();
+  while (m_corriendo.load()) {
     std::unique_lock&lt;std::mutex&gt; lock(m_mutex);
-    // Duerme hasta que llegue un pedido
-    m_condVar.wait(lock, [&] {
-      return !m_cola-&gt;isEmpty() || !m_corriendo;
+    m_condVar.wait_for(lock, 200ms, [&amp;] { ... });
+    // Extrae solo si cumple peso Y volumen (ej. 15kg plumas -&gt; Auto)
+    auto ped = m_colaPedidos-&gt;extraerSi([&amp;](const auto&amp; p) {
+      return p-&gt;esCompatibleCon(tipo, capKg, capVol);
     });
-    if (!m_corriendo) break;
-    // Solo extrae pedidos compatibles
-    auto pedido = m_cola-&gt;extraerSi([&](auto& p) {
-      return rep-&gt;puedeAtender(*p);
-    });
-    lock.unlock();  // liberar antes de entregar
-    if (pedido) {
-      simularEntrega(rep, *pedido);
-      // Round-Robin: ceder turno a otros hilos
-      std::this_thread::sleep_for(50ms);
-    }
+    lock.unlock();
+    // Dron vuela a 80 km/h exento de tráfico terrestre
+    double trafico = (tipo == "Dron") ? 1.0 : m_factorTrafico.load();
+    ...
+    std::this_thread::sleep_for(50ms); // Round-Robin cooperativo
   }
 }</code></pre>
         </div>
@@ -917,7 +900,7 @@ public:
       </div>
 
       <aside class="notes">
-        Cada repartidor corre en su propio hilo. notify_all despierta a todos los consumidores. El predicado de extraerSi garantiza que cada repartidor solo tome pedidos compatibles con su vehículo.
+        Cada repartidor (1 Dron, 2 Motos, 2 Autos, 1 Camión) corre en su propio hilo. El predicado de extraerSi evalúa tanto peso como volumen m³. El Dron ignora el factor de tráfico terrestre.
       </aside>
     </section>
 
@@ -938,14 +921,14 @@ public:
             <div class="txt-xs c-muted mt4" style="line-height:1.6;">
               Al terminar una entrega, el hilo cede el turno 50 ms:<br>
               <span class="mono" style="color:var(--blue);">std::this_thread::sleep_for(50ms);</span><br><br>
-              Esto permite que el <strong style="color:var(--gray1);">otro conductor del mismo tipo</strong> tome el siguiente pedido, distribuyendo la carga de forma equitativa sin un scheduler centralizado.
+              Esto permite que el <strong style="color:var(--gray1);">otro conductor del mismo tipo</strong> tome el siguiente pedido, distribuyendo la carga equitativamente entre los <strong style="color:var(--gray1);">6 agentes</strong>.
             </div>
           </div>
 
           <div class="card card-red fragment fade-up">
             <div class="txt-sm fw7 c-red">🚫 Reglas Anti-Deadlock</div>
             <ul class="txt-xs c-muted mt4" style="padding-left:1.1em;line-height:1.65em;margin:0;">
-              <li>Liberar el lock <strong style="color:var(--gray1)">antes</strong> de llamar a <span class="mono">simularEntrega()</span>.</li>
+              <li>Liberar el lock <strong style="color:var(--gray1)">antes</strong> de simular el viaje del vehículo.</li>
               <li>Notificar observers <strong style="color:var(--gray1)">fuera</strong> del mutex de la lista.</li>
               <li><span class="mono">thread::join()</span> fuera del lock de simulación.</li>
               <li>Despacho escalonado (700 ms) entre vehículos.</li>
@@ -958,16 +941,16 @@ public:
           <div class="win" onclick="openLb('../../img/Captura de pantalla 2026-11-16 164211.png')">
             <div class="win-bar">
               <div class="dot r"></div><div class="dot a"></div><div class="dot g"></div>
-              <span class="win-title">SIGER — Monitoreo de Flota (5 repartidores)</span>
+              <span class="win-title">SIGER — Monitoreo de Flota (6 hilos: kg + m³)</span>
             </div>
             <img src="../../img/Captura de pantalla 2026-11-16 164211.png" alt="Flota SIGER" />
           </div>
-          <p class="txt-xxs c-muted" style="text-align:center;margin-top:4px;">Click para ampliar — 2 Motos + 2 Autos + 1 Camión en paralelo</p>
+          <p class="txt-xxs c-muted" style="text-align:center;margin-top:4px;">Click para ampliar — 1 Dron + 2 Motos + 2 Autos + 1 Camión en paralelo</p>
         </div>
       </div>
 
       <aside class="notes">
-        La vista de flota muestra en tiempo real qué pedido atiende cada repartidor. El Round-Robin cooperativo garantiza distribución equitativa sin un scheduler adicional.
+        La vista de flota muestra en tiempo real qué pedido atiende cada repartidor, su capacidad en kg y m³, incluyendo la nueva tarjeta del Dron Autónomo R-106.
       </aside>
     </section>
 
@@ -986,7 +969,7 @@ public:
           <div class="win fragment fade-up" onclick="openLb('../../img/Captura de pantalla 2026-11-16 164029.png')">
             <div class="win-bar">
               <div class="dot r"></div><div class="dot a"></div><div class="dot g"></div>
-              <span class="win-title">Simulación EN EJECUCIÓN — 5 repartidores activos</span>
+              <span class="win-title">Simulación EN EJECUCIÓN — 6 repartidores activos</span>
             </div>
             <img src="../../img/Captura de pantalla 2026-11-16 164029.png" alt="Simulación activa" />
           </div>
@@ -1007,16 +990,16 @@ public:
 
       <div class="card fragment fade-up" style="margin-top:.6em; padding:.6em 1em;">
         <div style="display:flex;flex-wrap:wrap;gap:.4em;justify-content:center;">
-          <span class="pill pill-blue">🎲 Lote Demo — 10 pedidos en 1 clic</span>
-          <span class="pill pill-blue">🌙 Ctrl+D — Modo Oscuro</span>
-          <span class="pill pill-blue">⌨️ F10 — Cockpit Unificado</span>
-          <span class="pill pill-blue">💾 Ctrl+S — Guardar JSON</span>
-          <span class="pill pill-amber">🚦 Hora Punta 1.6x — Factor de tráfico</span>
+          <span class="pill pill-purple">📐 Peso + Vol m³ (15kg Plumas → Auto)</span>
+          <span class="pill pill-blue">🛸 Dron Aéreo 80 km/h (Ruta Cyan)</span>
+          <span class="pill pill-blue">🎲 Lote Demo (Plumas + Dron)</span>
+          <span class="pill pill-blue">⌨️ F10 Cockpit · 🌙 Ctrl+D · 💾 Ctrl+S</span>
+          <span class="pill pill-amber">🚦 Hora Punta 1.6x (Solo tierra)</span>
         </div>
       </div>
 
       <aside class="notes">
-        DEMO: 1) Lote Demo 10 pedidos. 2) Tráfico Hora Punta. 3) Iniciar Simulación. 4) Mostrar mapa con rutas. 5) F10 Cockpit unificado. 6) Ctrl+D modo oscuro. 7) Vista estadísticas con gráfico circular.
+        DEMO: 1) Probar en FormPedido: 15 kg + 0.01 m³ (Moto) -> subir a 0.18 m³ (cambia a Auto); Frágil 1.5 kg / 0.004 m³ (Dron). 2) Lote Demo 15 pedidos. 3) Hora Punta 1.6x. 4) Iniciar Simulación: Dron vuela libre en Cyan y Auto toma las plumas. 5) F10 Cockpit, Ctrl+D Oscuro, FlotaView (6 tarjetas), Estadísticas y Ctrl+S JSON.
       </aside>
     </section>
 
@@ -1033,9 +1016,9 @@ public:
       <div class="g2">
         <div>
           <div class="suite fragment fade-up">
-            <div class="sn">🧪 test_dominio — POO Avanzada</div>
+            <div class="sn">🧪 test_dominio — POO, Volumen y Dron (OCP)</div>
             <div class="bar"><div class="fill" style="animation-delay:.2s;"></div></div>
-            <div class="sm">41 aserciones · Polimorfismo, herencia, tarifas Strategy, encapsulamiento</div>
+            <div class="sm">66 aserciones · Polimorfismo, tarifas Strategy, <strong>Volumen/Plumas (9)</strong> y <strong>Extensión Dron (16)</strong></div>
           </div>
           <div class="suite fragment fade-up" style="animation-delay:.15s;">
             <div class="sn">🧪 test_generico — Templates &amp; STL</div>
@@ -1053,23 +1036,23 @@ public:
           <div class="card" style="text-align:center;padding:1.2em 1em; margin-bottom:.7em;">
             <div style="font-size:4em;font-weight:800;color:var(--green);line-height:1;">100%</div>
             <div class="txt-sm c-muted" style="margin-top:.2em;">Tests Passed — 3 / 3 suites</div>
-            <div class="txt-xxs c-muted">94 aserciones · 0 fallos · 2.43 s</div>
+            <div class="txt-xxs c-muted">119 aserciones · 0 fallos · 1.92 s</div>
           </div>
 
           <pre style="font-size:0.65em;"><code class="language-bash">$ ctest --test-dir build --output-on-failure
 
 Test project SIGER/build
- 1/3 test_dominio ......... Passed   0.51s
- 2/3 test_generico ........ Passed   0.71s
- 3/3 test_threading ....... Passed   1.14s
+ 1/3 test_dominio ......... Passed   0.04s
+ 2/3 test_generico ........ Passed   0.60s
+ 3/3 test_threading ....... Passed   1.24s
 
 100% tests passed, 0 tests failed out of 3
-Total Test time (real) = 2.43 sec</code></pre>
+Total Test time (real) = 1.92 sec</code></pre>
         </div>
       </div>
 
       <aside class="notes">
-        94 aserciones todas en verde. test_threading simula escenarios de alta concurrencia y verifica distribución equitativa entre conductores.
+        119 aserciones todas en verde: 66 en test_dominio (incluyendo el caso de 15 kg de plumas y las 16 validaciones de extensión de Dron), 39 en test_generico y 14 en test_threading.
       </aside>
     </section>
 
@@ -1086,13 +1069,13 @@ Total Test time (real) = 2.43 sec</code></pre>
       <div class="g2" style="margin-bottom:.7em;">
         <div class="card fragment fade-up">
           <div class="txt-xs c-muted fw7" style="text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5em;">✅ Objetivos Cumplidos</div>
-          <ul class="txt-xs" style="padding-left:1em;line-height:1.75em;margin:0;color:var(--gray2);">
-            <li><strong>POO Avanzada:</strong> 2 jerarquías abstractas, polimorfismo dinámico, RAII</li>
-            <li><strong>5 Patrones GoF:</strong> Factory, Strategy, Singleton, Observer, MVC</li>
-            <li><strong>3 Templates Propios:</strong> Cola&lt;T&gt;, Repositorio&lt;T,K&gt;, Ruta&lt;CoordType&gt;</li>
-            <li><strong>Concurrencia:</strong> P/C multihilo, mutex, condition_variable, atomic</li>
-            <li><strong>GUI Qt6:</strong> Cockpit, mapa vial real OSRM, telemetría HUD</li>
-            <li><strong>Calidad:</strong> 94 aserciones CTest al 100%, 0 memory leaks</li>
+          <ul class="txt-xs" style="padding-left:1em;line-height:1.7em;margin:0;color:var(--gray2);">
+            <li><strong>POO &amp; SOLID (OCP):</strong> 2 jerarquías abstractas y extensión limpia a <span class="mono">Dron</span> aéreo</li>
+            <li><strong>Logística Volumétrica:</strong> Validación dual kg + m³ (plumas → Auto) y peso facturable</li>
+            <li><strong>5 Patrones GoF &amp; 3 Templates:</strong> Factory, Strategy, Singleton, Observer, MVC, Cola&lt;T&gt;</li>
+            <li><strong>Concurrencia:</strong> 6 hilos P/C (1 Dron, 2 Motos, 2 Autos, 1 Camión) deadlock-free</li>
+            <li><strong>GUI Qt6:</strong> Cockpit F10, mapa OSRM, 11 columnas, CSV/JSON</li>
+            <li><strong>Calidad:</strong> <strong>119 aserciones CTest al 100%</strong>, 0 memory leaks</li>
           </ul>
         </div>
 
@@ -1101,17 +1084,17 @@ Total Test time (real) = 2.43 sec</code></pre>
             <div class="txt-xs c-muted fw7" style="text-transform:uppercase;letter-spacing:.07em;margin-bottom:.4em;">🌟 Valor Diferencial</div>
             <ul class="txt-xs" style="padding-left:1em;line-height:1.65em;margin:0;color:var(--gray2);">
               <li>Enrutamiento por calles <strong>reales de Arequipa</strong> (OSRM offline)</li>
-              <li>Factor de congestión de tráfico (1.0x → 1.6x)</li>
-              <li>Mini-HUD de telemetría en tiempo real sobre el mapa</li>
-              <li>Persistencia de sesión en JSON (Ctrl+S / Ctrl+O)</li>
+              <li><strong>Dron autónomo 80 km/h</strong> inmune al factor de tráfico vial</li>
+              <li>Mini-HUD de telemetría en tiempo real y exportación CSV/JSON</li>
+              <li>Evolución validada frente a retroalimentación real en producción</li>
             </ul>
           </div>
 
           <div class="g4 fragment fade-up" style="gap:.4em;">
-            <div class="tile"><div class="val">9.7</div><div class="lbl">Calificación</div></div>
+            <div class="tile"><div class="val">6</div><div class="lbl">Hilos Flota</div></div>
             <div class="tile"><div class="val c-green">100%</div><div class="lbl">Test Pass</div></div>
-            <div class="tile"><div class="val">5</div><div class="lbl">Pat. GoF</div></div>
-            <div class="tile"><div class="val c-amber">870</div><div class="lbl">Rutas</div></div>
+            <div class="tile"><div class="val">119</div><div class="lbl">Aserciones</div></div>
+            <div class="tile"><div class="val c-amber">870</div><div class="lbl">Rutas OSRM</div></div>
           </div>
         </div>
       </div>
@@ -1122,7 +1105,7 @@ Total Test time (real) = 2.43 sec</code></pre>
       </div>
 
       <aside class="notes">
-        SIGER supera los requerimientos del curso en todos los rubros. 5 patrones GoF, templates propios, concurrencia sin deadlocks, enrutamiento vial real de Arequipa. Gracias. ¿Preguntas?
+        SIGER supera los requerimientos del curso y demuestra su extensibilidad real al incorporar volumen volumétrico (m³) y flota aérea de Drones cumpliendo Open-Closed. Gracias. ¿Preguntas?
       </aside>
     </section>
 

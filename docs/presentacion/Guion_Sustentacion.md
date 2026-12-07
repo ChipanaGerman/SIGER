@@ -13,16 +13,16 @@
 | Slide | Contenido | Expositor | Tiempo |
 |:---:|:---|:---|:---:|
 | 01 | Portada y presentación del equipo | **German Arturo Chipana Jeronimo** | ~1 min |
-| 02 | Problemática y solución SIGER | **German Arturo Chipana Jeronimo** | ~1 min |
+| 02 | Problemática y solución SIGER (Volumen + Drones) | **German Arturo Chipana Jeronimo** | ~1 min |
 | 03 | Arquitectura MVC y stack tecnológico | **German Arturo Chipana Jeronimo** | ~1 min |
-| 04 | POO Avanzada — Jerarquías polimórficas | **Leonardo Juan Jose Baca Calsin** | ~1 min |
+| 04 | POO Avanzada, Volumen (m³) y Principio Open-Closed | **Leonardo Juan Jose Baca Calsin** | ~1 min |
 | 05 | Patrones GoF I: Factory Method & Strategy | **Leonardo Juan Jose Baca Calsin** | ~1.5 min |
 | 06 | Programación genérica, Templates y RAII | **Giovanni Patrick Mejia Rondan** | ~1.5 min |
 | 07 | Patrones GoF II: Singleton & Observer | **Giovanni Patrick Mejia Rondan** | ~1.5 min |
 | 08 | Concurrencia — Modelo Productor/Consumidor | **Renato Xavier Ponce Llerena** | ~1.5 min |
 | 09 | Balanceo de carga y prevención de Deadlocks | **Renato Xavier Ponce Llerena** | ~1 min |
-| 10 | Live Demo — Cockpit Dashboard | **German Arturo Chipana Jeronimo** | ~2 min |
-| 11 | Pruebas unitarias y control de calidad | **Todos** | ~1 min |
+| 10 | Live Demo — Cockpit Dashboard, Plumas y Dron | **German Arturo Chipana Jeronimo** | ~2.5 min |
+| 11 | Pruebas unitarias (119 aserciones) y calidad | **Todos** | ~1 min |
 | 12 | Conclusiones y preguntas | **Todos** | ~1 min |
 
 **⏱ Tiempo total estimado: 15 minutos (exposición + 3-5 min de preguntas)**
@@ -38,9 +38,9 @@
 
 > *"Buenos días / tardes, profesor. Somos el equipo SIGER de la Escuela Profesional de Ingeniería de Sistemas de la UNSA. Presento a mis compañeros: Leonardo Baca, Giovanni Mejia y Renato Ponce.*
 >
-> *Hoy les presentamos **SIGER**: un Sistema Integrado de Gestión y Simulación de Entregas Rápidas, desarrollado en C++17 con Qt6, que combina concurrencia multihilo real, cinco patrones de diseño GoF, plantillas genéricas propias, y enrutamiento por calles reales de Arequipa usando datos viales de OSRM.*
+> *Hoy les presentamos **SIGER**: un Sistema Integrado de Gestión y Simulación de Entregas Rápidas, desarrollado en C++17 con Qt6, que combina concurrencia multihilo real con 6 agentes (terrestres y aéreos), validación logística por peso y volumen (m³), cinco patrones de diseño GoF, plantillas genéricas propias y enrutamiento por calles reales de Arequipa usando OSRM.*
 >
-> *El proyecto supera los 5,300 líneas de código efectivo, implementa 94 aserciones de pruebas unitarias con tasa de aprobación del 100%, y resuelve un problema logístico real de última milla en nuestra ciudad."*
+> *El proyecto supera las 6,200 líneas de código efectivo e implementa 119 aserciones de pruebas unitarias con una tasa de aprobación del 100%."*
 
 ---
 
@@ -49,9 +49,9 @@
 
 > *"El problema que abordamos es la gestión ineficiente de pedidos simultáneos en empresas de delivery urbano en Arequipa.*
 >
-> *Sin herramientas especializadas, la asignación de repartidores es manual, no hay visibilidad del estado de la flota en tiempo real, y los pedidos urgentes compiten sin priorización con los pedidos normales.*
+> *No basta evaluar únicamente el peso en kilogramos: cargas de baja densidad y alto volumen —como trasladar 15 kg de plumas— no caben en la mochila de una moto aunque cumplan en peso. Asimismo, envíos médicos urgentes quedan bloqueados por la congestión vehicular terrestre.*
 >
-> *SIGER resuelve esto con tres pilares: primero, **asignación automática** basada en tipo de vehículo y peso del paquete. Segundo, **simulación concurrente real** donde cada repartidor corre en su propio hilo del sistema operativo. Y tercero, **rutas por calles reales** de Arequipa descargadas del motor de ruteo OSRM y almacenadas en caché local offline."*
+> *SIGER resuelve esto con tres pilares: primero, **asignación automática dual por peso (kg) y volumen (m³)** con tarifa por peso facturable. Segundo, **simulación concurrente en 6 hilos** que incluye **Drones autónomos a 80 km/h exentos de tráfico**, además de Motos, Autos y Camión. Y tercero, **870 rutas viales reales de Arequipa** precalculadas con OSRM en caché local offline."*
 
 ---
 
@@ -60,26 +60,26 @@
 
 > *"La arquitectura del sistema sigue el patrón MVC de forma estricta.*
 >
-> *El **Modelo** concentra toda la lógica de negocio: GestorPedidos, SimuladorEntregas y nuestras estructuras de datos genéricas.*
+> *El **Modelo** concentra toda la lógica de negocio: la jerarquía `Vehiculo` (incluyendo `Dron`), `Pedido`, `GestorPedidos`, `SimuladorEntregas` con 6 hilos y nuestras estructuras genéricas.*
 >
-> *Los **Controladores** PedidoController y SimulacionController actúan como intermediarios: traducen las acciones de la vista en llamadas al modelo y propagan los eventos del modelo hacia la vista usando el sistema de señales y slots de Qt.*
+> *Los **Controladores** `PedidoController` y `SimulacionController` traducen las acciones de la interfaz en llamadas al modelo y propagan eventos mediante Signals y Slots de Qt.*
 >
-> *Las **Vistas** renderizan el estado sin conocer ningún detalle de la implementación interna. MainWindow, MapaView, FlotaView y EstadisticasView solo saben que reciben señales con datos actualizados.*
+> *Las **Vistas** (`MainWindow`, `MapaView`, `DashboardView` de 11 columnas con Volumen, `FormPedido`, `FlotaView` con 6 tarjetas y `EstadisticasView`) renderizan el estado sin acoplarse a la lógica interna.*
 >
-> *En términos de escala: 57 archivos fuente, 5333 líneas de código, 30 nodos metropolitanos de Arequipa y 870 rutas viales precalculadas."*
+> *En cifras: 59 archivos fuente y test, 6,249 líneas de código, 30 nodos metropolitanos de Arequipa y 870 rutas viales."*
 
 ---
 
-### SLIDE 04 — POO Avanzada
+### SLIDE 04 — POO Avanzada, Volumen y Principio Open-Closed
 **Expositor: Leonardo Juan Jose Baca Calsin**
 
 > *"Me corresponde presentar la capa de dominio del sistema.*
 >
-> *Implementamos dos jerarquías polimórficas rigurosas. La clase abstracta **Vehiculo** declara tres métodos virtuales puros: calcularCosto, getTipo y calcularTiempoEntrega. Las subclases Moto, Auto y Camión tienen implementaciones completamente distintas: una Moto puede cargar hasta 15 kg y viaja a 60 km/h; un Camión puede cargar 2000 kg pero a 40 km/h.*
+> *Implementamos dos jerarquías polimórficas rigurosas. La clase abstracta `Vehiculo` declara métodos virtuales puros (`calcularCosto`, `getTipo`, `calcularTiempoEntrega`) y ahora encapsula tanto capacidad en peso como **capacidad volumétrica en m³**, mediante el método sobrecargado `puedeCargar(pesoKg, volumenM3)`.*
 >
-> *Usamos los especificadores modernos de C++17: el destructor virtual garantiza que nunca haya slicing ni fugas de memoria. El atributo [[nodiscard]] obliga al compilador a generar una advertencia si el resultado de un getter se descarta accidentalmente. Y el = delete en constructores de copia impide que el compilador genere operaciones peligrosas.*
+> *Cada subclase define sus límites reales: Moto hasta 15 kg y 0.04 m³, Auto hasta 100 kg y 0.40 m³, Camión hasta 2000 kg y 8.00 m³. Así, un paquete de 15 kg de plumas con 0.18 m³ es rechazado por la Moto y derivado automáticamente al Auto.*
 >
-> *Todo el encapsulamiento es estricto: los atributos son privados y solo accesibles mediante getters calificados con const."*
+> *Además, aplicamos el **Principio Open-Closed (OCP)** extendiendo el dominio con la nueva clase `Dron` (3 kg, 0.008 m³, 80 km/h, altitud 80 m y batería) sin modificar ni romper ninguna clase terrestre existente."*
 
 ---
 
@@ -88,11 +88,9 @@
 
 > *"Los primeros dos patrones GoF que implementamos son Factory Method y Strategy.*
 >
-> ***Factory Method**: la clase abstracta VehiculoFactory declara un método crear que devuelve un unique_ptr a Vehiculo. Cada fábrica concreta sabe cómo construir su vehículo. El registro de fábricas actúa como un mapa de constructores por tipo: si el sistema necesita una Moto, busca 'moto' en el mapa y obtiene un MotoFactory listo para usar.*
+> ***Factory Method + Registry**: la interfaz abstracta `VehiculoFactory` declara `crearVehiculo(...)` devolviendo un `shared_ptr<Vehiculo>`. Al incorporar drones, bastó con crear `DronFactory` y registrarla en `FactoriaVehiculos` junto a `MotoFactory`, `AutoFactory` y `CamionFactory`, manteniendo desacoplado al cliente.*
 >
-> *Esto desacopla completamente la creación de objetos de su uso. El SimuladorEntregas no sabe ni le importa si está creando una Moto o un Camión; simplemente pide al factory el tipo que necesita.*
->
-> ***Strategy**: la interfaz IEstrategiaTarifa tiene un único método calcular. Tenemos tres implementaciones concretas: TarifaEstandarStrategy, TarifaFragilStrategy que añade un 40% por manejo especial, y TarifaPesadaStrategy para paquetes de más de 50 kg. La tarifa se calcula en tiempo real mientras el operador llena el formulario de registro de pedidos."*
+> ***Strategy**: la interfaz `IEstrategiaTarifa` calcula tarifas con `TarifaEstandarStrategy`, `TarifaFragilStrategy` y `TarifaPesadaStrategy`. Como mejora logística, `Pedido` y `FormPedido` evalúan el **peso facturable** (`max(pesoKg, volumenM3 * 200.0)`), asegurando cobros justos cuando un paquete ocupa gran volumen aunque sea ligero."*
 
 ---
 
@@ -101,11 +99,11 @@
 
 > *"Mi responsabilidad fue el módulo de programación genérica y gestión de memoria.*
 >
-> *Nuestra estructura de datos central es **Cola T**: un contenedor FIFO genérico completamente thread-safe. Cada operación —push, pop, peek— adquiere un lock_guard sobre el mutex interno antes de acceder a la cola subyacente. El método extraerSi es el más interesante: recibe un predicado lambda y extrae solo el primer elemento que lo satisface, reconstruyendo la cola con el orden original para los demás elementos. Esto permite que una Moto extraiga solo pedidos de menos de 15 kg sin afectar los pedidos de Camión.*
+> *Nuestra estructura central es **`Cola<T>`**, un contenedor FIFO genérico thread-safe protegido con `std::mutex` y `std::lock_guard`. Su método `extraerSi(predicado)` recibe una función lambda y extrae solo el primer pedido compatible en peso y volumen con el vehículo que consulta, preservando el orden del resto de la cola.*
 >
-> *Usamos los tres tipos de punteros inteligentes de la STL con propósitos distintos: unique_ptr para propiedad exclusiva en las factorías; shared_ptr para los pedidos que viajan entre el modelo y la vista; y weak_ptr en la lista de observadores para evitar ciclos de referencia que causarían fugas de memoria.*
+> *Usamos los tres punteros inteligentes de la STL: `unique_ptr` en el registro de factorías, `shared_ptr` para los pedidos y vehículos compartidos, y `weak_ptr` en la lista de observadores.*
 >
-> *El resultado es cero llamadas a new y delete manuales en toda la lógica de negocio."*
+> *Resultado: cero llamadas manuales a `new` y `delete` en toda la lógica de negocio."*
 
 ---
 
@@ -114,35 +112,33 @@
 
 > *"Los otros dos patrones GoF son Singleton y Observer.*
 >
-> ***Singleton**: ServicioRutas es el motor de ruteo vial. Debe haber exactamente una instancia porque carga en memoria 870 rutas de Arequipa con sus coordenadas GPS completas, lo que toma varios segundos y ocupa varios megabytes. El patrón Meyer's que usamos aprovecha la garantía de C++17: las variables estáticas locales se inicializan exactamente una vez, de forma thread-safe, sin necesidad de mutex adicional.*
+> ***Singleton**: `ServicioRutas` carga las 870 rutas de Arequipa en memoria compartida una única vez usando el patrón Scott Meyers de C++17, thread-safe por estándar.*
 >
-> ***Observer**: el ISubject gestiona una lista de weak_ptr a IObserver. Cuando el modelo cambia de estado —por ejemplo, un pedido pasa de NUEVO a EN_CAMINO— llama a notificarObservers con el payload DatoEvento. Las vistas reciben ese evento y se actualizan. Crítico: la notificación ocurre fuera del mutex de la lista de observers. Esto previene un deadlock anidado si un observador intenta suscribirse durante su propio callback."*
+> ***Observer**: `ISubject` mantiene un vector de `std::weak_ptr<IObserver>`. Cuando un pedido cambia de estado, notifica eventos **fuera del mutex** de la lista para prevenir deadlocks anidados y purga automáticamente observadores expirados."*
 
 ---
 
 ### SLIDE 08 — Concurrencia
 **Expositor: Renato Xavier Ponce Llerena**
 
-> *"El módulo de concurrencia es el corazón del sistema.*
+> *"El módulo de concurrencia implementa el modelo Productor-Consumidor.*
 >
-> *Implementamos el modelo clásico Productor-Consumidor. El Productor puede ser el formulario de registro manual o el Lote Demo que genera pedidos automáticamente. Los pedidos se insertan en la Cola T compartida. Del otro lado tenemos hasta cinco Consumidores, uno por repartidor, cada uno corriendo en su propio hilo del sistema operativo.*
+> *Los pedidos ingresados desde `FormPedido` o el Lote Demo entran a la `Cola<shared_ptr<Pedido>>`. Del otro lado operan **6 hilos consumidores** independientes (`std::thread`): 1 Dron, 2 Motos, 2 Autos y 1 Camión.*
 >
-> *El flujo de cada hilo-consumidor es: adquirir el unique_lock sobre el mutex del simulador; llamar a condition_variable.wait con un predicado que espera hasta que la cola no esté vacía o el sistema se detenga; si hay pedidos, llamar a extraerSi con el predicado de tipo de vehículo; liberar el lock inmediatamente; y ejecutar la entrega sin el lock para maximizar el paralelismo.*
+> *Cada hilo espera sin gastar CPU mediante `std::condition_variable::wait_for`, extrae el primer pedido donde `esCompatibleCon(tipo, capKg, capVol)` sea verdadero, libera inmediatamente el mutex y simula la entrega.*
 >
-> *El notify_all en el productor despierta a todos los hilos simultáneamente, y cada uno compite de forma segura por el primer pedido que sea compatible con su vehículo."*
+> *Como mejora clave del Dron en el simulador, su velocidad aérea es de 80 km/h y su factor de tráfico se fija en `1.0`, por lo que la congestión vial solo afecta a los vehículos terrestres."*
 
 ---
 
 ### SLIDE 09 — Balanceo y Deadlocks
 **Expositor: Renato Xavier Ponce Llerena**
 
-> *"Dos problemas clásicos de concurrencia que resolvemos: inanición y deadlocks.*
+> *"Para evitar inanición y deadlocks aplicamos:*
 >
-> *Para el **balanceo de carga**: sin mecanismo adicional, el primer hilo que se despierta atendería todos los pedidos de forma secuencial, dejando al segundo conductor del mismo tipo completamente inactivo. Nuestra solución es un Round-Robin cooperativo voluntario: después de completar una entrega, el hilo cede el turno durante 50 milisegundos. Ese tiempo es suficiente para que el scheduler del sistema operativo active al otro hilo del mismo tipo.*
->
-> *Para la **prevención de deadlocks**: seguimos cuatro reglas estrictas. Primero, siempre liberamos el lock antes de llamar a simularEntrega. Segundo, las notificaciones al Observer ocurren fuera del mutex de la lista. Tercero, los thread::join se llaman fuera del lock de simulación. Y cuarto, el despacho escalonado de 700 milisegundos evita que dos vehículos salgan en el mismo instante y generen condiciones de carrera en la animación del mapa.*
->
-> *Estas reglas están verificadas por las 14 aserciones de test_threading."*
+> *1. **Round-Robin cooperativo**: al completar un envío, cada hilo cede el turno durante 50 ms (`sleep_for(50ms)`) para que los demás agentes de la misma categoría procesen pedidos de forma equitativa.*
+> *2. **Reglas Anti-Deadlock**: liberar el `unique_lock` antes de simular la ruta, notificar observers fuera del lock, invocar `thread::join()` fuera del mutex al detener la simulación, y escalonar despachos cada 700 ms.*
+> *3. En `FlotaView`, las 6 tarjetas (`R-101` a `R-106`) muestran en vivo el avance y la capacidad dual en kg y m³ de cada agente."*
 
 ---
 
@@ -151,47 +147,39 @@
 
 **Secuencia de demostración (seguir en orden):**
 
-1. Lanzar `build/SIGER.exe` si no está abierto.
-2. Presionar **`🎲 Lote Demo`** → seleccionar **10 pedidos**.
-3. Cambiar el selector de tráfico a **"Hora Punta (1.6x)"**.
-4. Presionar **`▶ Iniciar Simulación`**.
-5. Señalar el Mini-HUD flotante: *"Telemetría en tiempo real: pedidos en cola, en tránsito, factor de tráfico y cronómetro."*
-6. Presionar **`F10`** para ver el Cockpit Unificado (mapa + tabla simultáneos).
-7. Presionar **`Ctrl+D`** para activar el Modo Oscuro.
-8. Ir a pestaña **"Monitoreo de Flota"** para mostrar las 5 tarjetas en paralelo.
-9. Esperar que al menos un repartidor llegue a su destino y señalar el efecto de pulso/onda expansiva.
-10. Ir a pestaña **"Estadísticas"** para mostrar los KPIs y el gráfico circular.
-11. Presionar **`Ctrl+S`** para mostrar el guardado de sesión en JSON.
-
-> *"Todo lo que están viendo ocurre con 5 hilos reales del sistema operativo corriendo en paralelo, coordinados por primitivas de sincronización de C++ estándar."*
+1. Lanzar `build/SIGER.exe`.
+2. **Probar Caso Docente (15 kg de plumas) en `FormPedido`:**
+   - Ingresar **Peso = `15.0` kg** y **Volumen = `0.010` m³** → mostrar que sugiere **Moto**.
+   - Subir **Volumen a `0.180` m³** → mostrar que automáticamente cambia a **Auto** y recalcula la tarifa por peso facturable.
+   - Seleccionar **Tipo = Frágil**, **Peso = `1.5` kg**, **Volumen = `0.004` m³** → mostrar sugerencia automática de **Dron Aéreo**.
+3. Presionar **`🎲 Lote Demo`** → seleccionar **15 pedidos** (incluye Dron médico urgente y cargamento de plumas). Señalar la columna **Volumen** en `DashboardView`.
+4. Cambiar tráfico a **"Hora Punta (1.6x)"** y pulsar **`▶ Iniciar Simulación`**.
+5. Señalar en `MapaView` el **Dron 🛸** volando rápido con trazo **Cyan** sin retraso de tráfico, y al **Auto** llevando las plumas.
+6. Presionar **`F10`** (Cockpit Unificado) y **`Ctrl+D`** (Modo Oscuro).
+7. Ir a **"Monitoreo de Flota"** (mostrar las **6 tarjetas** con kg y m³).
+8. Ir a **"Estadísticas"** y mostrar **Exportar CSV** / **`Ctrl+S`** (JSON con `volumenM3`).
 
 ---
 
 ### SLIDE 11 — Pruebas Unitarias
 **Todos los integrantes**
 
-> *"Para garantizar la corrección de cada capa del sistema, implementamos tres suites de pruebas automatizadas con el framework CTest de CMake.*
+> *"Implementamos 3 suites automatizadas ejecutadas con CTest:*
 >
-> *test_dominio: 41 aserciones que verifican polimorfismo, encapsulamiento, restricciones de capacidad y el cálculo correcto de tarifas para cada estrategia.*
+> - *`test_dominio`: **66 aserciones** (polimorfismo, tarifas Strategy, **9 pruebas del caso 15 kg de plumas/volumen** y **16 pruebas de extensibilidad OCP con Dron**).*
+> - *`test_generico`: **39 aserciones** (`Cola<T>`, `Repositorio`, `Ruta`, Singleton).*
+> - *`test_threading`: **14 aserciones** de concurrencia, balanceo y parada sin deadlocks.*
 >
-> *test_generico: 39 aserciones sobre nuestros templates: que Cola T sea FIFO y thread-safe, que Repositorio encuentre elementos con predicados lambda, que Ruta calcule distancias correctamente, y que el Singleton devuelva siempre la misma instancia.*
->
-> *test_threading: 14 aserciones de estrés donde lanzamos 9 pedidos simultáneos con 5 repartidores y verificamos que todos se completan, que ningún pedido se pierde y que la distribución es razonablemente equilibrada.*
->
-> *Resultado: 94 de 94 aserciones aprobadas. Tiempo total: 2.43 segundos."*
+> *Resultado: **119 de 119 aserciones aprobadas (100%) en 1.92 segundos**."*
 
 ---
 
 ### SLIDE 12 — Conclusiones
 **Todos los integrantes**
 
-> *"Para concluir: SIGER cumple y supera todos los requerimientos académicos del curso de Tecnología de Objetos.*
+> *"SIGER cumple y supera los requerimientos del curso de Tecnología de Objetos. Tras la primera revisión, la arquitectura demostró su flexibilidad real al integrar control volumétrico (m³) y flota aérea de Drones respetando el Principio Open-Closed y validándolo con 119 pruebas unitarias en verde.*
 >
-> *En POO avanzada: dos jerarquías abstractas con polimorfismo dinámico y especificadores modernos de C++17. En patrones GoF: cinco patrones implementados y verificados. En programación genérica: tres templates propios con cero fugas de memoria. En concurrencia: modelo productor-consumidor con sincronización completa y sin deadlocks verificados por pruebas automatizadas. Y en interfaz gráfica: un cockpit visual con enrutamiento real por calles de Arequipa.*
->
-> *El proyecto está publicado en GitHub en github.com/ChipanaGerman/SIGER con historial de commits y autoría de todo el equipo.*
->
-> *Estamos abiertos a las preguntas del jurado."*
+> *El repositorio completo está actualizado en `github.com/ChipanaGerman/SIGER`. Estamos listos para sus preguntas."*
 
 ---
 
@@ -199,23 +187,8 @@
 
 | Pregunta | Respuesta |
 |:---|:---|
-| *"¿Por qué usaron weak_ptr en el Observer?"* | Porque si una Vista se destruye mientras el Modelo sigue vivo, el weak_ptr expira silenciosamente y se purga en la siguiente notificación. Con shared_ptr habría un ciclo Modelo↔Vista que impediría la destrucción de ambos. |
-| *"¿Cómo garantizan que no hay race conditions en la Cola?"* | Cada operación de Cola T —push, pop, peek, extraerSi— adquiere un lock_guard exclusivo sobre su mutex interno. lock_guard es RAII: libera el lock automáticamente al salir del scope, incluso si hay una excepción. |
-| *"¿Qué pasa si dos repartidores intentan tomar el mismo pedido?"* | Es imposible por diseño. extraerSi adquiere el mutex antes de inspeccionar la cola y lo mantiene durante toda la extracción. El segundo hilo que llega al lock espera hasta que el primero termine. |
-| *"¿Por qué usaron condition_variable en vez de polling?"* | El polling con sleep en bucle desperdiciaría CPU constantemente. condition_variable pone el hilo en estado bloqueado a nivel del kernel hasta que llega la notificación, con consumo de CPU cercano a cero mientras espera. |
-| *"¿Cómo se obtienen las rutas de Arequipa?"* | Se obtuvieron offline desde el motor OSRM consultando los 870 pares origen-destino entre los 30 nodos metropolitanos. Las respuestas se almacenaron en un archivo JSON de 6.89 MB que se carga al inicio. En tiempo de ejecución no hay conexión a Internet. |
-| *"¿El Singleton es thread-safe?"* | Sí. El estándar C++11 garantiza que la inicialización de variables estáticas locales es thread-safe. La instancia se inicializa exactamente una vez incluso si múltiples hilos la solicitan simultáneamente. |
-| *"¿Qué es el Modo Demo?"* | Un generador de lote aleatorio que crea 5 o 10 pedidos con orígenes, destinos, pesos y descripciones coherentes para Arequipa en un solo clic, sin necesidad de llenar el formulario manualmente. |
-
----
-
-## 🗓️ Preparación Final — Checklist
-
-- [ ] `SIGER.exe` arranca correctamente desde `build/SIGER.exe`
-- [ ] Las capturas en `img/` se muestran en las slides (rutas relativas `../../img/`)
-- [ ] La presentación abre en el navegador sin errores de consola
-- [ ] Tecla `S` activa la Vista de Presentador con el guión
-- [ ] Tecla `F10` alterna Cockpit Unificado en SIGER
-- [ ] `Ctrl+D` activa/desactiva Modo Oscuro en SIGER
-- [ ] `ctest --test-dir build --output-on-failure` muestra 100% antes de la sala
-- [ ] Cada integrante conoce su slide y guión de memoria
+| *"¿Cómo aseguraron que 15 kg de plumas no vayan en moto?"* | Validación dual en `Vehiculo::puedeCargar(pesoKg, volumenM3)` y `Pedido::esCompatibleCon(tipo, capKg, capVol)`. La moto tiene tope `0.04 m³` y las plumas `0.18 m³`, así que la moto las rechaza y el hilo del Auto (`0.40 m³`) las toma. |
+| *"¿Cómo implementaron el Dron sin romper el código existente?"* | Mediante **Open-Closed (OCP)** y **Factory Method**: `Dron` hereda de `Vehiculo` y `DronFactory` se registra en `FactoriaVehiculos`, sin alterar `Moto`, `Auto` ni `Camion`. |
+| *"¿Cómo cobran si un paquete es liviano pero muy voluminoso?"* | Con el **peso facturable** estándar logístico: `std::max(pesoKg, volumenM3 * 200.0)` pasado al patrón `Strategy`. |
+| *"¿Por qué usaron `weak_ptr` en el Observer?"* | Evita referencias circulares Modelo↔Vista y purga automáticamente observadores destruidos. |
+| *"¿Cómo garantizan ausencia de race conditions y deadlocks?"* | `Cola<T>` usa `std::mutex` + `lock_guard` (RAII); el simulador suelta el `unique_lock` antes de simular el viaje, notifica observers fuera del lock y hace `join()` fuera del mutex. |
