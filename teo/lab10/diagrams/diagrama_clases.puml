@@ -1,0 +1,137 @@
+@startuml SIGER_Diagrama_Clases_Lab10
+title SIGER - Diagrama de Clases del Dominio POO y Patrones (Lab 10)
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+package "Modelo (Dominio POO & Patrones)" {
+  abstract class Vehiculo {
+    # m_id : string
+    # m_placa : string
+    # m_capacidadKg : double
+    # m_velocidadKmh : double
+    # m_capacidadVolumenM3 : double
+    # m_estado : EstadoVehiculo
+    + {abstract} calcularCosto(distKm, pesoKg) : double
+    + {abstract} getTipo() : string
+    + {abstract} calcularTiempoEntrega(distKm) : double
+    + puedeCargar(pesoKg) : bool
+    + puedeCargar(pesoKg, volumenM3) : bool
+  }
+
+  class Moto {
+    + calcularCosto(distKm, pesoKg) : double
+    + getTipo() : string
+    + calcularTiempoEntrega(distKm) : double
+  }
+  class Auto {
+    + calcularCosto(distKm, pesoKg) : double
+    + getTipo() : string
+    + calcularTiempoEntrega(distKm) : double
+  }
+  class Camion {
+    + calcularCosto(distKm, pesoKg) : double
+    + getTipo() : string
+    + calcularTiempoEntrega(distKm) : double
+  }
+  class Dron {
+    - m_altitudVueloM : double
+    - m_bateriaPct : int
+    + calcularCosto(distKm, pesoKg) : double
+    + getTipo() : string
+    + calcularTiempoEntrega(distKm) : double
+  }
+
+  Vehiculo <|-- Moto
+  Vehiculo <|-- Auto
+  Vehiculo <|-- Camion
+  Vehiculo <|-- Dron
+
+  abstract class VehiculoFactory <<Factory Method>> {
+    + {abstract} crearVehiculo(id, placa, capKg, capVol) : shared_ptr<Vehiculo>
+    + {abstract} getTipoVehiculo() : string
+  }
+  class FactoriaVehiculos <<Registry>> {
+    - {static} s_registro : map<string, unique_ptr<VehiculoFactory>>
+    + {static} registrar(tipo, fabrica) : void
+    + {static} crear(tipo, id, placa, capKg, capVol) : shared_ptr<Vehiculo>
+  }
+  VehiculoFactory ..> Vehiculo : <<crea>>
+  FactoriaVehiculos o-- VehiculoFactory
+
+  abstract class Paquete {
+    # m_id : string
+    # m_pesoKg : double
+    # m_volumenM3 : double
+    + {abstract} getTipo() : string
+    + {abstract} calcularPrioridad() : int
+    + {abstract} requiereManejoEspecial() : bool
+  }
+  class PaqueteEstandar {
+    - m_diasEntregaEstimados : int
+  }
+  class PaqueteFragil {
+    - m_valorAsegurado : double
+  }
+  Paquete <|-- PaqueteEstandar
+  Paquete <|-- PaqueteFragil
+
+  class Pedido {
+    - m_id : string
+    - m_origen : string
+    - m_destino : string
+    - m_distanciaKm : double
+    - m_costoEnvio : double
+    - m_estado : EstadoPedido
+    + getTipoVehiculoRequerido() : string
+    + esCompatibleCon(tipo, capKg, capVol) : bool
+  }
+  Pedido o-- Paquete
+
+  class Repartidor {
+    - m_id : string
+    - m_nombre : string
+    - m_vehiculo : shared_ptr<Vehiculo>
+    - m_estado : EstadoRepartidor
+    + asignarPedido(pedido) : bool
+  }
+  Repartidor o-- Vehiculo
+  Repartidor "1" --> "0..*" Pedido
+
+  class "Cola<T>" as ColaT <<Template>> {
+    - m_mutex : mutex
+    - m_queue : queue<T>
+    + push(valor : T) : void
+    + pop() : optional<T>
+    + extraerSi(pred) : optional<T>
+  }
+
+  class "Repositorio<T, Key>" as RepoT <<Template>> {
+    - m_elementos : map<Key, T>
+    + agregar(clave, elem) : bool
+    + buscarSi(pred) : vector<T>
+  }
+
+  interface ISubject <<Observer>> {
+    + suscribir(obs : weak_ptr<IObserver>) : void
+    + notificarObservers(...) : void
+  }
+
+  class GestorPedidos <<Facade / Subject>> {
+    - m_repositorio : Repositorio<shared_ptr<Pedido>, string>
+    - m_colaEspera : shared_ptr<Cola<shared_ptr<Pedido>>>
+    + registrarPedido(pedido) : bool
+    + cancelarPedido(id) : bool
+  }
+  ISubject <|-- GestorPedidos
+  GestorPedidos *-- RepoT
+  GestorPedidos o-- ColaT
+  RepoT o-- Pedido
+
+  class ServicioRutas <<Singleton / Adapter>> {
+    - m_rutas : QMap<QString, RutaUrbana>
+    + {static} instancia() : ServicioRutas&
+    + obtenerRuta(origen, destino) : RutaUrbana
+    + calcularDistanciaKm(origen, destino) : double
+  }
+}
+@enduml

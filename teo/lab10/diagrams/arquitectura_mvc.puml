@@ -1,0 +1,40 @@
+@startuml SIGER_Arquitectura_MVC_Lab10
+title SIGER - Arquitectura MVC e Incremento Funcional (Vista -> Controlador -> Modelo)
+skinparam linetype ortho
+
+package "Capa Vista (Qt 6.12 Widgets / Charts)" #EFF6FF {
+  [MainWindow]
+  [FormPedido]
+  [DashboardView]
+  [MapaView]
+  [FlotaView]
+  [EstadisticasView]
+}
+
+package "Capa Controlador (Qt QObject + IObserver)" #FFFBEB {
+  [PedidoController]
+  [SimulacionController]
+}
+
+package "Capa Modelo (C++17 Puro + STL)" #F0FDF4 {
+  [GestorPedidos\n(ISubject / Facade)]
+  [Repositorio<Pedido, string>]
+  [Cola<shared_ptr<Pedido>>]
+  [SimuladorEntregas]
+  [ServicioRutas\n(Singleton OSRM)]
+}
+
+FormPedido --> PedidoController : signal sigNuevoPedido(...)
+PedidoController --> GestorPedidos : registrarPedido(pedido)
+GestorPedidos --> [Repositorio<Pedido, string>] : guarda
+GestorPedidos --> [Cola<shared_ptr<Pedido>>] : encola
+GestorPedidos ..> PedidoController : IObserver::onEvento(PEDIDO_NUEVO)
+PedidoController --> DashboardView : signal pedidoAgregado(...)
+PedidoController --> EstadisticasView : signal estadisticasActualizadas(...)
+MainWindow --> FormPedido
+MainWindow --> DashboardView
+MainWindow --> MapaView
+FormPedido ..> ServicioRutas : calcularDistanciaKm()
+SimulacionController --> SimuladorEntregas : iniciar / pausar / detener
+SimuladorEntregas ..> ServicioRutas : obtenerRuta()
+@enduml
