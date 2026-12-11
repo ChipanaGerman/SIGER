@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGER — Laboratorio 10 (7 min) | Tecnología de Objetos · UNSA</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --blue: #1D4ED8;
+      --blue-pale: #EFF6FF;
+      --navy: #0F3D75;
+      --red: #B91C1C;
+      --red-pale: #FEF2F2;
+      --green: #15803D;
+      --green-pale: #F0FDF4;
+      --amber: #B45309;
+      --amber-pale: #FFFBEB;
+      --purple: #6D28D9;
+      --purple-pale: #F5F3FF;
+      --gray1: #0F172A;
+      --gray2: #334155;
+      --gray3: #64748B;
+      --gray4: #CBD5E1;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'Poppins', sans-serif;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: -2;
+      background:
+        radial-gradient(ellipse 50% 40% at 10% 10%, rgba(37, 99, 235, 0.06), transparent 70%),
+        radial-gradient(ellipse 45% 40% at 90% 85%, rgba(185, 28, 28, 0.05), transparent 70%),
+        linear-gradient(160deg, #f8fafc 0%, #eef2f9 100%);
+    }
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: -1;
+      background-image: radial-gradient(circle, rgba(30, 64, 175, 0.07) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .reveal { font-family: 'Poppins', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: 'Poppins', sans-serif;
+      color: var(--gray1);
+      text-transform: none;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .reveal p, .reveal li, .reveal td, .reveal th { color: var(--gray2); }
+    .reveal .progress span { background: var(--blue); }
+    .reveal .progress { height: 3px; background: var(--gray4); }
+    .reveal .controls button { color: var(--blue); }
+    .reveal .slide-number { color: var(--gray3); font-size: 0.6em; }
+
+    .slide-header { display: flex; align-items: center; gap: 10px; margin-bottom: 0.35em; }
+    .slide-num {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--navy); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.72em; font-weight: 700; flex-shrink: 0;
+    }
+    .slide-header h2 { font-size: 1.18em; margin: 0; color: var(--gray1); }
+    .divider {
+      height: 3px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--blue), rgba(29, 78, 216, 0.1));
+      margin-bottom: 0.75em;
+    }
+
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9em; align-items: start; }
+    .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.7em; }
+    .g4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.6em; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--gray4);
+      border-radius: 12px;
+      padding: 0.9em 1.1em;
+      box-shadow: var(--shadow);
+    }
+    .card-blue   { background: var(--blue-pale);   border-color: rgba(29,78,216,0.22); }
+    .card-red    { background: var(--red-pale);    border-color: rgba(185,28,28,0.22); }
+    .card-green  { background: var(--green-pale);  border-color: rgba(21,128,61,0.22); }
+    .card-amber  { background: var(--amber-pale);  border-color: rgba(180,83,9,0.22); }
+    .card-purple { background: var(--purple-pale); border-color: rgba(109,40,217,0.22); }
+
+    .tile {
+      background: var(--white);
+      border: 1px solid var(--gray4);
+      border-radius: 10px;
+      padding: 0.7em 0.5em;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .tile .val { font-size: 1.7em; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .tile .lbl { font-size: 0.56em; color: var(--gray3); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 3px; }
+
+    .pill {
+      display: inline-block; border-radius: 20px;
+      padding: 3px 12px; font-size: 0.62em; font-weight: 600;
+    }
+    .pill-navy  { background: #E0E7FF; color: var(--navy); }
+    .pill-red   { background: var(--red-pale); color: var(--red); }
+    .pill-green { background: var(--green-pale); color: var(--green); }
+
+    .author-row {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--white); border: 1px solid var(--gray4);
+      border-radius: 20px; padding: 4px 14px; font-size: 0.65em;
+      color: var(--gray2); margin: 3px; box-shadow: var(--shadow);
+    }
+    .adot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+
+    .win {
+      border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--gray4); box-shadow: var(--shadow);
+      background: var(--white); cursor: zoom-in;
+      transition: transform 0.2s;
+    }
+    .win:hover { transform: translateY(-2px); }
+    .win-bar {
+      background: #f1f5f9; padding: 5px 10px;
+      display: flex; align-items: center; gap: 6px;
+      border-bottom: 1px solid var(--gray4);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.r { background: #FF5F57; } .dot.a { background: #FEBC2E; } .dot.g { background: #28C840; }
+    .win-title { font-size: 0.55em; color: var(--gray3); font-family: 'Fira Code', monospace; margin-left: 4px; }
+    .win img { width: 100%; display: block; max-height: 410px; object-fit: contain; background: #fff; }
+
+    .reveal pre { margin: 0; border-radius: 10px; border: 1px solid var(--gray4); font-size: 0.64em; }
+    .reveal pre code { font-family: 'Fira Code', monospace; padding: 0.8em 1em !important; background: #f8fafc; color: var(--gray1); }
+
+    table.clean { width: 100%; border-collapse: collapse; font-size: 0.56em; background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
+    table.clean th { background: var(--navy); color: #fff; text-align: left; padding: 6px 8px; font-weight: 600; }
+    table.clean td { padding: 5px 8px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+    table.clean tr:nth-child(even) td { background: #F8FAFC; }
+
+    #lb {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(15, 23, 42, 0.88);
+      align-items: center; justify-content: center; cursor: zoom-out;
+    }
+    #lb.on { display: flex; }
+    #lb img { max-width: 94vw; max-height: 92vh; border-radius: 10px; border: 2px solid #fff; }
+
+    .mono { font-family: 'Fira Code', monospace; }
+    .txt-sm { font-size: 0.72em; }
+    .txt-xs { font-size: 0.62em; }
+    .txt-xxs { font-size: 0.54em; }
+    .fw7 { font-weight: 700; }
+    .c-navy { color: var(--navy); }
+    .c-blue { color: var(--blue); }
+    .c-red { color: var(--red); }
+    .c-green { color: var(--green); }
+    .c-amber { color: var(--amber); }
+    .c-muted { color: var(--gray3); }
+  </style>
+</head>
+<body>
+
+<div id="lb" onclick="closeLb()"><img id="lbImg" src="" alt="" /></div>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- SLIDE 01: PORTADA LAB 10 -->
+    <section data-transition="fade">
+      <div style="text-align:center;">
+        <span class="pill pill-red" style="font-size:0.7em; padding:4px 14px;">
+          Laboratorio N.° 10 · Investigación Formativa I (Presentación 7 min)
+        </span>
+        <h1 style="font-size:2.1em; color:var(--navy); margin:0.25em 0 0.1em;">SIGER</h1>
+        <p style="font-size:0.85em; color:var(--gray2); margin:0 0 0.5em;">
+          Formulación del Problema, Diseño Orientado a Objetos y Prototipo MVC
+        </p>
+        <p class="txt-xs c-muted" style="margin-bottom:0.8em;">
+          Escuela Profesional de Ingeniería de Sistemas · UNSA Arequipa · 10 de diciembre de 2026
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; margin-bottom:0.9em;">
+          <div class="author-row"><div class="adot"></div>German Arturo Chipana Jeronimo</div>
+          <div class="author-row"><div class="adot" style="background:var(--red);"></div>Leonardo Juan Jose Baca Calsin</div>
+          <div class="author-row"><div class="adot" style="background:var(--green);"></div>Giovanni Patrick Mejia Rondan</div>
+          <div class="author-row"><div class="adot" style="background:var(--purple);"></div>Renato Xavier Ponce Llerena</div>
+        </div>
+
+        <div class="g4" style="max-width:740px; margin:0 auto;">
+          <div class="tile"><div class="val">C++17</div><div class="lbl">Qt 6.12 · CMake</div></div>
+          <div class="tile"><div class="val">6</div><div class="lbl">Antecedentes</div></div>
+          <div class="tile"><div class="val">13</div><div class="lbl">Req. (8 RF / 5 RNF)</div></div>
+          <div class="tile"><div class="val c-green">870</div><div class="lbl">Rutas OSRM AQP</div></div>
+        </div>
+
+        <div class="txt-xxs c-muted mono" style="margin-top:0.9em;">
+          Repo: github.com/ChipanaGerman/SIGER · Carpeta: teo/lab10/ · Commit Base: 947eef8
+        </div>
+      </div>
+      <aside class="notes">
+        [0:00-0:45 Expositor 1] Portada Lab 10. Presentar SIGER, objetivo del Lab 10 (formulación, diseño OO y primer prototipo MVC), equipo, stack C++17/Qt6 y convención teo/lab10/.
+      </aside>
+    </section>
+
+    <!-- SLIDE 02: PROBLEMA, PREGUNTA Y OBJETIVOS -->
+    <section data-transition="slide">
+      <div class="slide-header">
+        <div class="slide-num">02</div>
+        <h2>Protocolo: Necesidad, Pregunta y Objetivos</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="g2">
+        <div>
+          <div class="card card-red fragment fade-up" style="margin-bottom:0.6em;">
+            <div class="txt-sm fw7 c-red">⚠️ Necesidad Real en Arequipa</div>
+            <p class="txt-xs" style="margin:0.3em 0 0; line-height:1.45;">
+              En empresas locales de reparto de última milla, la asignación manual de pedidos y el cálculo por línea recta provocan flota incompatible, rutas irreales y nulo desacople de software.
+            </p>
+          </div>
+
+          <div class="card card-blue fragment fade-up">
+            <div class="txt-sm fw7 c-navy">❓ Pregunta de Investigación (P-1)</div>
+            <p class="txt-xs" style="margin:0.3em 0 0; line-height:1.45;">
+              ¿En qué medida una arquitectura OO en <strong>C++17 bajo MVC</strong>, con jerarquías polimórficas, estructuras genéricas seguras y <strong>870 rutas reales OSRM</strong> garantiza asignación exacta, trazabilidad y baja latencia en Arequipa Metropolitana?
+            </p>
+          </div>
+        </div>
+
+        <div class="card fragment fade-up">
+          <div class="txt-sm fw7 c-navy" style="margin-bottom:0.4em;">🎯 Objetivos e Hipótesis</div>
+          <ul class="txt-xs" style="margin:0; padding-left:1.1em; line-height:1.55;">
+            <li><strong>OE-1 (Formulación):</strong> Delimitar problema, 6 antecedentes, RF/RNF y trazabilidad.</li>
+            <li><strong>OE-2 (Modelo POO):</strong> Jerarquías <span class="mono">Vehiculo</span> y <span class="mono">Paquete</span> con RAII.</li>
+            <li><strong>OE-3 (MVC &amp; Patrones):</strong> Separar capas físicas y elegir patrones creacional/estructural sin sobreingeniería.</li>
+            <li><strong>OE-4 (Prototipo):</strong> Flujo completo Vista → Controlador → Modelo con CMake en <span class="mono">build/</span>.</li>
+          </ul>
+          <div class="card-green" style="margin-top:0.5em; padding:0.45em 0.7em; border-radius:8px;">
+            <span class="txt-xxs c-green fw7">Hipótesis:</span>
+            <span class="txt-xxs"> 0 deps UI en Modelo, latencia MVC &lt; 50 ms y 100% exactitud de capacidad.</span>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        [0:45-1:40 Expositor 1] Explicar la necesidad real en Arequipa (30 nodos, 870 rutas), leer la pregunta P-1 delimitada y resumir los 4 objetivos específicos OE-1 a OE-4.
+      </aside>
+    </section>
+
+    <!-- SLIDE 03: ANTECEDENTES, INDICADORES Y ÉTICA -->
+    <section data-transition="slide">
+      <div class="slide-header">
+        <div class="slide-num">03</div>
+        <h2>Matriz de Antecedentes, Indicadores y Ética</h2>
+      </div>
+      <div class="divider"></div>
+
+      <table class="clean fragment fade-up" style="margin-bottom:0.7em;">
+        <thead>
+          <tr>
+            <th>Fuente (6 Referencias)</th>
+            <th>Método / Tecnología</th>
+            <th>Limitación Detectada</th>
+            <th>Aporte Directo a SIGER</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Toth &amp; Vigo (2014)</strong> · VRP Capacitado</td><td>Modelado CVRP / Programación entera</td><td>Sin arquitectura ni GUI</td><td>Restricción dual de capacidad de flota</td></tr>
+          <tr><td><strong>Luxen &amp; Vetter (2011)</strong> · OSRM</td><td>Contraction Hierarchies / OSM</td><td>Requiere servidor online</td><td>Caché offline JSON de 870 rutas Arequipa</td></tr>
+          <tr><td><strong>Gamma et al. (1994)</strong> · GoF</td><td>Catálogo de 23 patrones OO</td><td>Riesgo de sobreingeniería</td><td>Factory Method, Singleton, Facade, Adapter</td></tr>
+          <tr><td><strong>Fowler (2002)</strong> · PoEAA</td><td>Separación de capas / MVC</td><td>Exige disciplina estricta</td><td>Carpetas separadas model / controller / view</td></tr>
+          <tr><td><strong>Stroustrup &amp; Sutter</strong> · C++ Guidelines</td><td>RAII, templates, STL</td><td>Curva de memoria/hilos</td><td>Smart pointers, Cola&lt;T&gt; y std::mutex</td></tr>
+          <tr><td><strong>The Qt Company (2026)</strong> · Qt 6.12</td><td>Signals &amp; Slots, Graphics 2D</td><td>Requiere MOC y thread-safety</td><td>Cockpit 2D, FormPedido y PedidoController</td></tr>
+        </tbody>
+      </table>
+
+      <div class="g2 fragment fade-up">
+        <div class="card card-blue" style="padding:0.65em 0.9em;">
+          <div class="txt-xs fw7 c-navy">📊 Indicadores Clave (IND-01 a IND-05)</div>
+          <div class="txt-xxs" style="line-height:1.5; margin-top:0.25em;">
+            • <strong>Exactitud:</strong> 100% asignaciones válidas · <strong>Acoplamiento:</strong> 0 includes UI en <span class="mono">src/model/</span><br>
+            • <strong>Latencia MVC:</strong> &lt; 50 ms · <strong>Cobertura OSRM:</strong> 870/870 rutas · <strong>Lote Demo:</strong> &lt; 10 s
+          </div>
+        </div>
+        <div class="card card-amber" style="padding:0.65em 0.9em;">
+          <div class="txt-xs fw7 c-amber">⚖️ Ética, Privacidad y Licencias</div>
+          <div class="txt-xxs" style="line-height:1.5; margin-top:0.25em;">
+            • Datos 100% sintéticos (0 direcciones privadas) y nodos públicos de Arequipa.<br>
+            • Código propio bajo <strong>MIT</strong> (<span class="mono">LICENSE</span>), Qt 6.12 <strong>LGPLv3</strong> y OSM <strong>ODbL 1.0</strong>.
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        [1:40-2:35 Expositor 1] Resumir los 6 antecedentes, el vacío encontrado (unir VRP capacitado + rutas reales OSRM + MVC limpio en C++), los 5 indicadores y el cumplimiento de privacidad y licencias MIT/LGPLv3/ODbL.
+      </aside>
+    </section>
+
+    <!-- SLIDE 04: REQUERIMIENTOS Y TRAZABILIDAD -->
+    <section data-transition="slide">
+      <div class="slide-header">
+        <div class="slide-num">04</div>
+        <h2>Requerimientos, Criterios de Aceptación y Trazabilidad</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="g2">
+        <div class="fragment fade-up">
+          <div class="txt-xs fw7 c-navy" style="margin-bottom:0.3em;">Requerimientos Funcionales (RF-01 a RF-08)</div>
+          <table class="clean">
+            <thead><tr><th>ID</th><th>Requerimiento</th><th>Criterio de Aceptación</th></tr></thead>
+            <tbody>
+              <tr><td>RF-01</td><td>Registro de pedidos</td><td>Valida peso &gt; 0 y calcula tarifa al instante</td></tr>
+              <tr><td>RF-02</td><td>Flota polimórfica</td><td>Sobrescriben costo, tiempo y puedeCargar()</td></tr>
+              <tr><td>RF-03</td><td>Tarifas dinámicas</td><td>Conmuta Estándar/Frágil/Pesada</td></tr>
+              <tr><td>RF-04</td><td>Rutas OSRM offline</td><td>870 rutas resueltas sin internet</td></tr>
+              <tr><td>RF-05</td><td>Cola y Repo genéricos</td><td>Integridad FIFO y búsqueda lambda</td></tr>
+              <tr><td>RF-06</td><td>Flujo MVC completo</td><td>Vista → Ctrl → Modelo → DashboardView</td></tr>
+              <tr><td>RF-07</td><td>Mapa 2D y Flota</td><td>30 nodos AQP sin congelar GUI</td></tr>
+              <tr><td>RF-08</td><td>Persistencia JSON/CSV</td><td>Ctrl+S/O y CSV UTF-8 con BOM</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="fragment fade-up">
+          <div class="txt-xs fw7 c-navy" style="margin-bottom:0.3em;">No Funcionales (RNF) y Trazabilidad Inicial</div>
+          <table class="clean" style="margin-bottom:0.55em;">
+            <thead><tr><th>ID</th><th>Requisito / Criterio Verificable</th><th>Indicador</th></tr></thead>
+            <tbody>
+              <tr><td>RNF-01</td><td>Separación MVC (0 Qt Widgets en <span class="mono">src/model/</span>)</td><td>IND-02</td></tr>
+              <tr><td>RNF-02</td><td>RAII estricto (<span class="mono">unique/shared/weak_ptr</span>)</td><td>IND-02</td></tr>
+              <tr><td>RNF-03</td><td>Usabilidad Cockpit (F10, Ctrl+D, Lote Demo)</td><td>IND-05</td></tr>
+              <tr><td>RNF-04</td><td>Build out-of-tree CMake + Ninja en <span class="mono">build/</span></td><td>IND-02</td></tr>
+              <tr><td>RNF-05</td><td>Licencia MIT + trazabilidad Git (<span class="mono">teo/lab10/</span>)</td><td>IND-02</td></tr>
+            </tbody>
+          </table>
+          <div class="card card-green" style="padding:0.55em 0.8em;">
+            <div class="txt-xxs c-green fw7">🔗 Trazabilidad Completa en <span class="mono">matriz_trazabilidad.csv</span></div>
+            <div class="txt-xxs">Cada objetivo (OE-1..4) enlaza con RF/RNF, clases C++, pruebas CTest e indicadores.</div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        [2:35-3:30 Expositor 1] Mostrar los 8 RF y 5 RNF con criterios verificables y explicar cómo la matriz de trazabilidad une Pregunta -> Objetivos -> Clases -> Pruebas -> Indicadores. Dar pase al Expositor 2.
+      </aside>
+    </section>
+
+    <!-- SLIDE 05: DIAGRAMA DE CLASES -->
+    <section data-transition="slide">
+      <div class="slide-header">
+        <div class="slide-num" style="background:var(--amber);">05</div>
+        <h2>Diseño Orientado a Objetos — Diagrama de Clases</h2>
+      </div>
+      <div class="divider" style="background:linear-gradient(90deg,var(--amber),rgba(180,83,9,0.1));"></div>
+
+      <div class="win fragment fade-up" onclick="openLb('diagrams/diagrama_clases_lab10.png')">
+        <div class="win-bar">
+          <div class="dot r"></div><div class="dot a"></div><div class="dot g"></div>
+          <span class="win-title">teo/lab10/diagrams/diagrama_clases_lab10.png (Click para zoom)</span>
+        </div>
+        <img src="diagrams/diagrama_clases_lab10.png" alt="Diagrama de Clases Lab 10" style="max-height:460px;" />
+      </div>
+
+      <div class="g3 fragment fade-up" style="margin-top:0.55em;">
+        <div class="card card-amber" style="padding:0.45em 0.7em;">
+          <div class="txt-xxs fw7 c-amber">Clases Abstractas Puras</div>
+          <div class="txt-xxs"><span class="mono">Vehiculo</span> y <span class="mono">Paquete</span> con virtuales puros (= 0) y destructor virtual.</div>
+        </div>
+        <div class="card card-blue" style="padding:0.45em 0.7em;">
+          <div class="txt-xxs fw7 c-navy">Templates Genéricos</div>
+          <div class="txt-xxs"><span class="mono">Cola&lt;T&gt;</span> thread-safe y <span class="mono">Repositorio&lt;T, Key&gt;</span> con lambdas.</div>
+        </div>
+        <div class="card card-green" style="padding:0.45em 0.7em;">
+          <div class="txt-xxs fw7 c-green">Gestión RAII C++17</div>
+          <div class="txt-xxs"><span class="mono">shared_ptr</span>, <span class="mono">unique_ptr</span> y <span class="mono">weak_ptr</span> (0 new/delete en Modelo).</div>
+        </div>
+      </div>
+      <aside class="notes">
+        [3:30-4:25 Expositor 2] Explicar la jerarquía Vehiculo y Paquete, la composición en Pedido y Repartidor, y los templates Cola<T> y Repositorio con punteros inteligentes.
+      </aside>
+    </section>
+
+    <!-- SLIDE 06: ARQUITECTURA MVC Y PATRONES CANDIDATOS -->
+    <section data-transition="slide">
+      <div class="slide-header">
+        <div class="slide-num" style="background:var(--amber);">06</div>
+        <h2>Arquitectura MVC y Patrones Candidatos</h2>
+      </div>
+      <div class="divider" style="background:linear-gradient(90deg,var(--amber),rgba(180,83,9,0.1));"></div>
+
+      <div class="g2">
+        <div class="win fragment fade-up" onclick="openLb('diagrams/arquitectura_mvc_lab10.png')">
+          <div class="win-bar">
+            <div class="dot r"></div><div class="dot a"></div><div class="dot g"></div>
+            <span class="win-title">arquitectura_mvc_lab10.png</span>
+          </div>
+          <img src="diagrams/arquitectura_mvc_lab10.png" alt="Arquitectura MVC" style="max-height:390px;" />
+        </div>
+
+        <div class="fragment fade-up">
+          <div class="card card-amber" style="margin-bottom:0.5em; padding:0.65em 0.9em;">
+            <div class="txt-xs fw7 c-amber">🏭 Patrones Creacionales Candidatos</div>
+            <div class="txt-xxs" style="line-height:1.5; margin-top:0.2em;">
+              • <strong>Factory Method (<span class="mono">VehiculoFactory</span>):</strong> desacopla la creación polimórfica de vehículos.<br>
+              • <strong>Singleton (<span class="mono">ServicioRutas</span>):</strong> única caché thread-safe de 870 rutas OSRM (6.89 MB).
+            </div>
+          </div>
+
+          <div class="card card-green" style="margin-bottom:0.5em; padding:0.65em 0.9em;">
+            <div class="txt-xs fw7 c-green">🧱 Patrones Estructurales Candidatos</div>
+            <div class="txt-xxs" style="line-height:1.5; margin-top:0.2em;">
+              • <strong>Facade (<span class="mono">GestorPedidos</span>):</strong> oculta la coordinación entre Repositorio, Cola e ISubject.<br>
+              • <strong>Adapter (<span class="mono">ServicioRutas</span>):</strong> adapta JSON OSRM externo hacia <span class="mono">RutaUrbana</span> / <span class="mono">QPointF</span>.
+            </div>
+          </div>
+
+          <div class="card card-blue" style="padding:0.55em 0.9em;">
+            <div class="txt-xxs fw7 c-navy">🎯 Sin Forzar Aplicación</div>
+            <div class="txt-xxs">Comportamiento (<span class="mono">Strategy</span> y <span class="mono">Observer</span>) quedan preparados para evaluación completa en Lab 11.</div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        [4:25-5:20 Expositor 2] Explicar la separación física en CMake (src/model, src/controller, src/view) y los patrones candidatos: Factory Method + Singleton (creacionales) y Facade + Adapter (estructurales).
+      </aside>
+    </section>
+
+    <!-- SLIDE 07: INCREMENTO FUNCIONAL MVC Y PROTOTIPO -->
+    <section data-transition="slide">
+      <div class="slide-header">
+        <div class="slide-num" style="background:var(--green);">07</div>
+        <h2>Incremento Funcional MVC y Prototipo Qt 6.12</h2>
+      </div>
+      <div class="divider" style="background:linear-gradient(90deg,var(--green),rgba(21,128,61,0.1));"></div>
+
+      <div class="g2">
+        <div>
+          <pre class="fragment fade-up"><code class="language-cpp">// Flujo real Vista -> Controlador -> Modelo -> Vista
+connect(m_formPedido, &amp;FormPedido::sigNuevoPedido,
+        m_pedidoCtrl.get(), &amp;PedidoController::slotAgregarPedido);
+
+connect(m_pedidoCtrl.get(), &amp;PedidoController::pedidoAgregado,
+        m_dashboardView, &amp;DashboardView::slotAgregarFila);
+
+// En PedidoController::slotAgregarPedido(...)
+auto pedido = std::make_shared&lt;Pedido&gt;(id, paquete,
+    origen.toStdString(), destino.toStdString(), dist, vehReq);
+m_gestor-&gt;registrarPedido(pedido); // notifica IObserver</code></pre>
+
+          <div class="card card-blue fragment fade-up" style="margin-top:0.55em; padding:0.65em 0.9em;">
+            <div class="txt-xs fw7 c-navy">🔧 CMake Out-of-Tree &amp; Plan de Pruebas</div>
+            <div class="txt-xxs" style="line-height:1.5; margin-top:0.2em;">
+              • <span class="mono">cmake -S . -B build -G Ninja &amp;&amp; cmake --build build</span><br>
+              • Suites planificadas y verificadas: <span class="mono">test_dominio</span>, <span class="mono">test_generico</span> y <span class="mono">test_threading</span> (100% PASS en <span class="mono">ctest</span>).
+            </div>
+          </div>
+        </div>
+
+        <div class="win fragment fade-up" onclick="openLb('../../img/Captura de pantalla 2026-11-16 163914.png')">
+          <div class="win-bar">
+            <div class="dot r"></div><div class="dot a"></div><div class="dot g"></div>
+            <span class="win-title">SIGER.exe — Prototipo MVC en Ejecución</span>
+          </div>
+          <img src="../../img/Captura de pantalla 2026-11-16 163914.png" alt="Prototipo SIGER" style="max-height:390px;" />
+        </div>
+      </div>
+      <aside class="notes">
+        [5:20-6:15 Expositor 2] Trazar el flujo del incremento funcional: el operador registra en FormPedido, PedidoController crea Pedido, GestorPedidos guarda/notifica y DashboardView agrega la fila sin acoplar UI en src/model/.
+      </aside>
+    </section>
+
+    <!-- SLIDE 08: GESTIÓN GIT, CRONOGRAMA Y RESUMEN LAB 10 -->
+    <section data-transition="fade">
+      <div class="slide-header">
+        <div class="slide-num" style="background:var(--navy);">08</div>
+        <h2>Gestión Git, Cronograma y Entregables Lab 10</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="g2">
+        <div>
+          <div class="win fragment fade-up" onclick="openLb('diagrams/cronograma_lab10.png')">
+            <div class="win-bar">
+              <div class="dot r"></div><div class="dot a"></div><div class="dot g"></div>
+              <span class="win-title">cronograma_lab10.png (Fases 1–5)</span>
+            </div>
+            <img src="diagrams/cronograma_lab10.png" alt="Cronograma Gantt" style="max-height:290px;" />
+          </div>
+
+          <div class="card card-green fragment fade-up" style="margin-top:0.5em; padding:0.55em 0.85em;">
+            <div class="txt-xxs fw7 c-green">✅ Evidencia Real en GitHub</div>
+            <div class="txt-xxs">
+              33+ commits semánticos desde <span class="mono">1d2ecb5</span> (CMake) hasta <span class="mono">5251999</span> (<span class="mono">teo/lab10/</span> + <span class="mono">LICENSE</span> MIT).
+            </div>
+          </div>
+        </div>
+
+        <div class="card fragment fade-up">
+          <div class="txt-sm fw7 c-navy" style="margin-bottom:0.4em;">📦 Paquete Completo en <span class="mono">teo/lab10/</span></div>
+          <ul class="txt-xs" style="margin:0; padding-left:1.1em; line-height:1.6;">
+            <li><strong>Informe Word:</strong> <span class="mono">SIGER_Lab10_Informe.docx</span> (12 págs.)</li>
+            <li><strong>Trazabilidad:</strong> <span class="mono">matriz_trazabilidad.csv</span></li>
+            <li><strong>Diagramas:</strong> fuentes <span class="mono">.puml</span> + 3 PNGs</li>
+            <li><strong>Licencia:</strong> <span class="mono">LICENSE</span> (MIT) + Qt LGPLv3 + OSM ODbL</li>
+            <li><strong>Justificación C++17:</strong> ABI compatible con Qt 6.12 MinGW</li>
+          </ul>
+          <div class="card-blue" style="margin-top:0.6em; padding:0.5em 0.8em; border-radius:8px;">
+            <div class="txt-xxs fw7 c-navy">Siguiente Paso → Laboratorio 11</div>
+            <div class="txt-xxs">Experimentación cuantitativa (870 rutas, CTest N=5), calidad interna y 2 mejoras comprobadas.</div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        [6:15-7:00 Expositor 2] Mostrar cronograma, commits verificables en GitHub, carpeta teo/lab10/ con informe Word y licencia MIT. Cerrar dando pase a Lab 11.
+      </aside>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true, slideNumber: 'c/t', transition: 'slide',
+    width: 1280, height: 720, margin: 0.04,
+    controls: true, progress: true,
+    plugins: [ RevealNotes, RevealHighlight ]
+  });
+  function openLb(src) { document.getElementById('lbImg').src = src; document.getElementById('lb').classList.add('on'); }
+  function closeLb() { document.getElementById('lb').classList.remove('on'); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+</script>
+</body>
+</html>

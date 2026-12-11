@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGER — Laboratorio 11 (9 min) | Tecnología de Objetos · UNSA</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --blue: #1D4ED8;
+      --blue-pale: #EFF6FF;
+      --navy: #0F3D75;
+      --red: #B91C1C;
+      --red-pale: #FEF2F2;
+      --green: #15803D;
+      --green-pale: #F0FDF4;
+      --amber: #B45309;
+      --amber-pale: #FFFBEB;
+      --purple: #6D28D9;
+      --purple-pale: #F5F3FF;
+      --cyan: #0E7490;
+      --cyan-pale: #ECFEFF;
+      --gray1: #0F172A;
+      --gray2: #334155;
+      --gray3: #64748B;
+      --gray4: #CBD5E1;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+    }
+
+    body { background: var(--bg); font-family: 'Poppins', sans-serif; }
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: -2;
+      background:
+        radial-gradient(ellipse 50% 40% at 10% 10%, rgba(29, 78, 216, 0.06), transparent 70%),
+        radial-gradient(ellipse 45% 40% at 90% 85%, rgba(21, 128, 61, 0.05), transparent 70%),
+        linear-gradient(160deg, #f8fafc 0%, #eef2f9 100%);
+    }
+    body::after {
+      content: ''; position: fixed; inset: 0; z-index: -1;
+      background-image: radial-gradient(circle, rgba(30, 64, 175, 0.07) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .reveal { font-family: 'Poppins', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: 'Poppins', sans-serif; color: var(--gray1);
+      text-transform: none; letter-spacing: -0.02em; font-weight: 700;
+    }
+    .reveal p, .reveal li, .reveal td, .reveal th { color: var(--gray2); }
+    .reveal .progress span { background: var(--blue); }
+    .reveal .progress { height: 3px; background: var(--gray4); }
+    .reveal .controls button { color: var(--blue); }
+    .reveal .slide-number { color: var(--gray3); font-size: 0.6em; }
+
+    .slide-header { display: flex; align-items: center; gap: 10px; margin-bottom: 0.35em; }
+    .slide-num {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--navy); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.72em; font-weight: 700; flex-shrink: 0;
+    }
+    .slide-header h2 { font-size: 1.18em; margin: 0; color: var(--gray1); }
+    .divider {
+      height: 3px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--blue), rgba(29, 78, 216, 0.1));
+      margin-bottom: 0.75em;
+    }
+
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85em; align-items: start; }
+    .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.7em; }
+    .g4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.6em; }
+
+    .card {
+      background: var(--white); border: 1px solid var(--gray4);
+      border-radius: 12px; padding: 0.85em 1.05em; box-shadow: var(--shadow);
+    }
+    .card-blue   { background: var(--blue-pale);   border-color: rgba(29,78,216,0.22); }
+    .card-red    { background: var(--red-pale);    border-color: rgba(185,28,28,0.22); }
+    .card-green  { background: var(--green-pale);  border-color: rgba(21,128,61,0.22); }
+    .card-amber  { background: var(--amber-pale);  border-color: rgba(180,83,9,0.22); }
+    .card-purple { background: var(--purple-pale); border-color: rgba(109,40,217,0.22); }
+    .card-cyan   { background: var(--cyan-pale);   border-color: rgba(14,116,144,0.22); }
+
+    .tile {
+      background: var(--white); border: 1px solid var(--gray4);
+      border-radius: 10px; padding: 0.65em 0.5em; text-align: center; box-shadow: var(--shadow);
+    }
+    .tile .val { font-size: 1.65em; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .tile .lbl { font-size: 0.55em; color: var(--gray3); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 3px; }
+
+    .pill { display: inline-block; border-radius: 20px; padding: 3px 12px; font-size: 0.62em; font-weight: 600; }
+    .pill-navy   { background: #E0E7FF; color: var(--navy); }
+    .pill-red    { background: var(--red-pale); color: var(--red); }
+    .pill-green  { background: var(--green-pale); color: var(--green); }
+    .pill-purple { background: var(--purple-pale); color: var(--purple); }
+    .pill-cyan   { background: var(--cyan-pale); color: var(--cyan); }
+
+    .author-row {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--white); border: 1px solid var(--gray4);
+      border-radius: 20px; padding: 4px 14px; font-size: 0.65em;
+      color: var(--gray2); margin: 3px; box-shadow: var(--shadow);
+    }
+    .adot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+
+    .win {
+      border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--gray4); box-shadow: var(--shadow);
+      background: var(--white); cursor: zoom-in; transition: transform 0.2s;
+    }
+    .win:hover { transform: translateY(-2px); }
+    .win-bar {
+      background: #f1f5f9; padding: 5px 10px;
+      display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--gray4);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.r { background: #FF5F57; } .dot.a { background: #FEBC2E; } .dot.g { background: #28C840; }
+    .win-title { font-size: 0.55em; color: var(--gray3); font-family: 'Fira Code', monospace; margin-left: 4px; }
+    .win img { width: 100%; display: block; max-height: 410px; object-fit: contain; background: #fff; }
+
+    .reveal pre { margin: 0; border-radius: 10px; border: 1px solid var(--gray4); font-size: 0.63em; }
+    .reveal pre code { font-family: 'Fira Code', monospace; padding: 0.75em 0.95em !important; background: #f8fafc; color: var(--gray1); }
+
+    table.clean { width: 100%; border-collapse: collapse; font-size: 0.55em; background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
+    table.clean th { background: var(--navy); color: #fff; text-align: left; padding: 6px 8px; font-weight: 600; }
+    table.clean td { padding: 5px 8px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+    table.clean tr:nth-child(even) td { background: #F8FAFC; }
+
+    #lb {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(15, 23, 42, 0.88);
+      align-items: center; justify-content: center; cursor: zoom-out;
+    }
+    #lb.on { display: flex; }
+    #lb img { max-width: 94vw; max-height: 92vh; border-radius: 10px; border: 2px solid #fff; }
+
+    .mono { font-family: 'Fira Code', monospace; }
+    .txt-sm { font-size: 0.72em; }
+    .txt-xs { font-size: 0.62em; }
+    .txt-xxs { font-size: 0.54em; }
+    .fw7 { font-weight: 700; }
+    .c-navy { color: var(--navy); }
+    .c-blue { color: var(--blue); }
+    .c-red { color: var(--red); }
+    .c-green { color: var(--green); }
+    .c-amber { color: var(--amber); }
+    .c-purple { color: var(--purple); }
+    .c-cyan { color: var(--cyan); }
+    .c-muted { color: var(--gray3); }
+  </style>
+</head>
+<body>
+
+<div id="lb" onclick="closeLb()"><img id="lbImg" src="" alt="" /></div>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- SLIDE 01: PORTADA LAB 11 -->
+    <section data-transition="fade">
+      <div style="text-align:center;">
+        <span class="pill pill-green" style="font-size:0.7em; padding:4px 14px;">
+          Laboratorio N.° 11 · Investigación Formativa II — Versión Final v2.0.0
+        </span>
+        <h1 style="font-size:2.1em; color:var(--navy); margin:0.25em 0 0.1em;">SIGER</h1>
+        <p style="font-size:0.85em; color:var(--gray2); margin:0 0 0.45em;">
+          Implementación Completa, Experimentación Controlada y Comunicación de Resultados
+        </p>
+        <p class="txt-xs c-muted" style="margin-bottom:0.75em;">
+          Escuela Profesional de Ingeniería de Sistemas · UNSA Arequipa · 10 de diciembre de 2026
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; margin-bottom:0.85em;">
+          <div class="author-row"><div class="adot"></div>German Arturo Chipana Jeronimo</div>
+          <div class="author-row"><div class="adot" style="background:var(--red);"></div>Leonardo Juan Jose Baca Calsin</div>
+          <div class="author-row"><div class="adot" style="background:var(--green);"></div>Giovanni Patrick Mejia Rondan</div>
+          <div class="author-row"><div class="adot" style="background:var(--purple);"></div>Renato Xavier Ponce Llerena</div>
+        </div>
+
+        <div class="g4" style="max-width:740px; margin:0 auto;">
+          <div class="tile"><div class="val c-green">119/119</div><div class="lbl">Aserciones CTest</div></div>
+          <div class="tile"><div class="val">5</div><div class="lbl">Patrones GoF</div></div>
+          <div class="tile"><div class="val c-cyan">6 Hilos</div><div class="lbl">Dron + Tierra</div></div>
+          <div class="tile"><div class="val">870</div><div class="lbl">Rutas OSRM AQP</div></div>
+        </div>
+
+        <div class="txt-xxs c-muted mono" style="margin-top:0.85em;">
+          Repo: github.com/ChipanaGerman/SIGER · Tag: v2.0.0 · Carpeta: teo/lab11/
+        </div>
+      </div>
+      <aside class="notes">
+        [0:00-0:45 Expositor 1] Portada Lab 11 (Release v2.0.0). Presentar objetivo: implementación completa, validación experimental reproducible (CTest N=5, 870 rutas OSRM, auditoría estática) y comunicación con Manual y Memoria PDF.
+      </aside>
+    </section>
+
+    <!-- SLIDE 02: MÉTODO EXPERIMENTAL -->
+    <section data-transition="slide">
+      <div class="slide-header">
+        <div class="slide-num">02</div>
+        <h2>Diseño Experimental y Protocolo Reproducible</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="card card-blue fragment fade-up" style="margin-bottom:0.75em; padding:0.75em 1.05em;">
+        <div class="txt-xs fw7 c-navy">🎯 Pregunta Investigada (P-1)</div>
+        <p class="txt-xs" style="margin:0.25em 0 0; line-height:1.45;">
+          Validar empíricamente la exactitud de asignación dual (peso/volumen), el desacople MVC, la seguridad concurrente en 6 hilos y el impacto de extender la flota con Drones aéreos sobre las <strong>870 rutas reales de Arequipa</strong>.
+        </p>
+      </div>
+
+      <div class="g3 fragment fade-up">
+        <div class="card" style="border-top:4px solid var(--cyan);">
+          <div class="txt-xs fw7 c-cyan">1. Experimento Flota vs Tráfico</div>
+          <p class="txt-xxs" style="margin-top:0.35em; line-height:1.5;">
+            Simulación sobre las <strong>870 rutas OSRM</strong> comparando Dron (80 km/h, exento) vs Moto (60), Auto (50) y Camión (40) bajo Tráfico <strong>1.0x, 1.25x y 1.6x</strong>.
+          </p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--green);">
+          <div class="txt-xs fw7 c-green">2. Benchmark CTest (N=5)</div>
+          <p class="txt-xxs" style="margin-top:0.35em; line-height:1.5;">
+            Ejecución repetida de <span class="mono">test_dominio</span> (66), <span class="mono">test_generico</span> (39) y <span class="mono">test_threading</span> (14) midiendo media, desv. estándar y tasa de éxito.
+          </p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--purple);">
+          <div class="txt-xs fw7 c-purple">3. Auditoría de Calidad Interna</div>
+          <p class="txt-xxs" style="margin-top:0.35em; line-height:1.5;">
+            Análisis cuantitativo sobre <strong>59 archivos</strong> (7,321 líneas): acoplamiento UI, punteros crudos, smart pointers, mutexes y mejoras aplicadas.
+          </p>
+        </div>
+      </div>
+
+      <div class="card fragment fade-up" style="margin-top:0.7em; padding:0.55em 1em; text-align:center;">
+        <span class="txt-xxs fw7 c-navy">Script Reproducible:</span>
+        <span class="mono txt-xxs c-blue"> python scripts/experimento_lab11.py </span>
+        <span class="txt-xxs c-muted">→ Exporta CSVs en <span class="mono">teo/lab11/datos/</span> y gráficos PNG</span>
+      </div>
+      <aside class="notes">
+        [0:45-1:35 Expositor 1] Explicar los 3 ejes del experimento reproducible ejecutado con scripts/experimento_lab11.py y qué variables se compararon.
+      </aside>
+    </section>
+
+    <!-- SLIDE 03: POO AVANZADA, TEMPLATES, LAMBDAS Y ERRORES -->
+    <section data-transition="slide">
+      <div class="slide-header">
+        <div class="slide-num">03</div>
+        <h2>POO Avanzada, Templates, Sobrecarga y Errores</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="g2">
+        <div class="fragment fade-up">
+          <table class="clean">
+            <thead><tr><th>Mecanismo C++17</th><th>Evidencia Medida en SIGER</th></tr></thead>
+            <tbody>
+              <tr><td>Polimorfismo</td><td><span class="mono">Vehiculo</span> (4 subclases) y <span class="mono">Paquete</span> (2 subclases)</td></tr>
+              <tr><td>RAII Estricto</td><td><strong>0/0</strong> <span class="mono">new/delete</span> en <span class="mono">src/model/</span> · 97 <span class="mono">shared_ptr</span>, 4 <span class="mono">unique_ptr</span>, 8 <span class="mono">weak_ptr</span></td></tr>
+              <tr><td>Templates Propios</td><td><span class="mono">Cola&lt;T&gt;</span>, <span class="mono">Repositorio&lt;T,Key&gt;</span>, <span class="mono">Ruta&lt;CoordType&gt;</span></td></tr>
+              <tr><td>Lambdas</td><td>Predicados en <span class="mono">extraerSi</span>, <span class="mono">buscar</span> y sugerencia GUI</td></tr>
+              <tr><td>Sobrecarga Natural</td><td><span class="mono">Ruta::operator&lt;&lt;</span> y <span class="mono">puedeCargar(kg, volM3)</span></td></tr>
+              <tr><td>Manejo de Errores</td><td>13 usos de <span class="mono">std::optional</span>, <span class="mono">invalid_argument</span>, <span class="mono">try/catch</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="fragment fade-up">
+          <pre><code class="language-cpp">// Sobrecarga natural de flujo en Ruta&lt;CoordType&gt; (Ruta.h)
+friend std::ostream&amp; operator&lt;&lt;(
+    std::ostream&amp; os, const Ruta&lt;CoordType&gt;&amp; r) {
+  os &lt;&lt; "Ruta [" &lt;&lt; r.size() &lt;&lt; " pts | dist: "
+     &lt;&lt; r.calcularDistanciaTotal() &lt;&lt; "]\n";
+  return os;
+}
+
+// Lambda + std::optional sin punteros nulos (Cola.h)
+auto opt = m_cola-&gt;extraerSi([&amp;](const auto&amp; p) {
+  return p &amp;&amp; p-&gt;esCompatibleCon(tipo, capKg, capVol);
+});</code></pre>
+        </div>
+      </div>
+      <aside class="notes">
+        [1:35-2:25 Expositor 1] Mostrar cómo el proyecto cumple todos los mecanismos POO de Lab 11 con datos auditados: 0 new/delete en src/model/, operator<< en Ruta.h, lambdas en Cola y manejo seguro con std::optional y excepciones.
+      </aside>
+    </section>
+
+    <!-- SLIDE 04: 5 PATRONES GOF (BENEFICIO Y COSTO) -->
+    <section data-transition="slide">
+      <div class="slide-header">
+        <div class="slide-num" style="background:var(--amber);">04</div>
+        <h2>Patrones GoF Aplicados (Beneficio vs. Costo)</h2>
+      </div>
+      <div class="divider" style="background:linear-gradient(90deg,var(--amber),rgba(180,83,9,0.1));"></div>
+
+      <div class="win fragment fade-up" onclick="openLb('diagrams/diagrama_patrones_lab11.png')" style="margin-bottom:0.55em;">
+        <div class="win-bar">
+          <div class="dot r"></div><div class="dot a"></div><div class="dot g"></div>
+          <span class="win-title">teo/lab11/diagrams/diagrama_patrones_lab11.png</span>
+        </div>
+        <img src="diagrams/diagrama_patrones_lab11.png" alt="Mapa de Patrones Lab 11" style="max-height:320px;" />
+      </div>
+
+      <table class="clean fragment fade-up">
+        <thead><tr><th>Patrón</th><th>Beneficio Comprobado</th><th>Costo / Compromiso Técnico</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Factory Method</strong> (Creacional)</td><td>Extensión limpia a <span class="mono">DronFactory</span> (OCP)</td><td>1 clase fábrica por cada nuevo vehículo</td></tr>
+          <tr><td><strong>Singleton Meyers</strong> (Creacional)</td><td>Carga única de 6.89 MB OSRM thread-safe</td><td>Estado global requiere init antes de tests</td></tr>
+          <tr><td><strong>Facade &amp; Adapter</strong> (Estructural)</td><td>Simplifica <span class="mono">GestorPedidos</span> y aísla JSON OSRM</td><td>Capa extra de delegación y DTO <span class="mono">RutaUrbana</span></td></tr>
+          <tr><td><strong>Strategy &amp; Observer</strong> (Comportamiento)</td><td>Tarifa volumétrica dinámica y GUI reactiva con <span class="mono">weak_ptr</span></td><td>Indirección y exigir <span class="mono">notify</span> fuera del mutex</td></tr>
+        </tbody>
+      </table>
+      <aside class="notes">
+        [2:25-3:20 Expositor 1] Explicar los 5 patrones cubriendo las 3 categorías (Creacional, Estructural, Comportamiento), destacando tanto sus beneficios como sus costos reales.
+      </aside>
+    </section>
+
+    <!-- SLIDE 05: CONCURRENCIA MULTIHILO MEDIDA -->
+    <section data-transition="slide">
+      <div class="slide-header">
+        <div class="slide-num" style="background:var(--purple);">05</div>
+        <h2>Concurrencia en 6 Hilos y Control de Carreras</h2>
+      </div>
+      <div class="divider" style="background:linear-gradient(90deg,var(--purple),rgba(109,40,217,0.1));"></div>
+
+      <div class="g2">
+        <div class="fragment fade-up">
+          <div class="card card-purple" style="margin-bottom:0.55em;">
+            <div class="txt-xs fw7 c-purple">⚡ Productor / Consumidor Multimodal</div>
+            <div class="txt-xxs" style="line-height:1.55; margin-top:0.25em;">
+              • <strong>6 hilos independientes:</strong> 1 Dron, 2 Motos, 2 Autos, 1 Camión.<br>
+              • <strong>Sincronización medida:</strong> 23 <span class="mono">std::mutex</span>, <span class="mono">condition_variable</span> y 14 <span class="mono">std::atomic</span>.<br>
+              • <strong>Balanceo equitativo:</strong> Round-Robin cooperativo (<span class="mono">sleep_for(50ms)</span>) + despacho escalonado (700 ms).
+            </div>
+          </div>
+
+          <div class="card card-green">
+            <div class="txt-xs fw7 c-green">🛡️ Verificación en <span class="mono">test_threading</span></div>
+            <div class="txt-xxs" style="line-height:1.55; margin-top:0.25em;">
+              • <strong>1000 inserciones/extracciones concurrentes:</strong> 0 pérdidas.<br>
+              • <strong>9 entregas paralelas entre flota:</strong> distribución balanceada (3/3/3) y parada limpia (<span class="mono">join()</span> fuera de mutex).
+            </div>
+          </div>
+        </div>
+
+        <div class="fragment fade-up">
+          <pre><code class="language-cpp">void SimuladorEntregas::hiloRepartidor(
+    std::shared_ptr&lt;Repartidor&gt; rep) {
+  const auto tipo = rep-&gt;getVehiculo()-&gt;getTipo();
+  const double capKg = rep-&gt;getVehiculo()-&gt;getCapacidadKg();
+  const double capVol = rep-&gt;getVehiculo()-&gt;getCapacidadVolumenM3();
+  while (m_corriendo.load()) {
+    std::unique_lock&lt;std::mutex&gt; lock(m_mutex);
+    m_condVar.wait_for(lock, 200ms, [&amp;] { ... });
+    auto ped = m_colaPedidos-&gt;extraerSi([&amp;](const auto&amp; p) {
+      return p-&gt;esCompatibleCon(tipo, capKg, capVol);
+    });
+    lock.unlock(); // libera lock antes de viajar
+    double trafico = (tipo == "Dron") ? 1.0 : m_factorTrafico.load();
+    ...
+    std::this_thread::sleep_for(50ms); // cede turno
+  }
+}</code></pre>
+        </div>
+      </div>
+      <aside class="notes">
+        [3:20-4:15 Expositor 1] Explicar cómo se controlan las condiciones de carrera con mutex/condition_variable/atomic, Round-Robin de 50ms y liberación de lock antes de simular entrega. Dar pase al Expositor 2.
+      </aside>
+    </section>
+
+    <!-- SLIDE 06: EXPERIMENTO A - 870 RUTAS OSRM Y DRON VS TIERRA -->
+    <section data-transition="slide">
+      <div class="slide-header">
+        <div class="slide-num" style="background:var(--cyan);">06</div>
+        <h2>Experimento A: Flota Terrestre vs. Dron (870 Rutas)</h2>
+      </div>
+      <div class="divider" style="background:linear-gradient(90deg,var(--cyan),rgba(14,116,144,0.1));"></div>
+
+      <div class="win fragment fade-up" onclick="openLb('diagrams/grafico_tiempos_flota.png')" style="margin-bottom:0.55em;">
+        <div class="win-bar">
+          <div class="dot r"></div><div class="dot a"></div><div class="dot g"></div>
+          <span class="win-title">teo/lab11/diagrams/grafico_tiempos_flota.png (Media sobre 870 rutas reales)</span>
+        </div>
+        <img src="diagrams/grafico_tiempos_flota.png" alt="Gráfico tiempos flota" style="max-height:360px;" />
+      </div>
+
+      <div class="g3 fragment fade-up">
+        <div class="card card-cyan" style="padding:0.5em 0.8em;">
+          <div class="txt-xs fw7 c-cyan">🛸 Dron Constante: 3.69 min</div>
+          <div class="txt-xxs">80 km/h exento de congestión en los 3 escenarios (P95 = 8.03 min).</div>
+        </div>
+        <div class="card card-blue" style="padding:0.5em 0.8em;">
+          <div class="txt-xs fw7 c-navy">🚦 Impacto Hora Punta (1.6x)</div>
+          <div class="txt-xxs">Moto sube a 7.88 min, Auto a 9.45 min y Camión a 11.82 min.</div>
+        </div>
+        <div class="card card-green" style="padding:0.5em 0.8em;">
+          <div class="txt-xs fw7 c-green">📉 Reducción Comprobada</div>
+          <div class="txt-xxs">Dron ahorra <strong>53.2%</strong> vs Moto y <strong>60.9%</strong> vs Auto en Hora Punta.</div>
+        </div>
+      </div>
+      <aside class="notes">
+        [4:15-5:15 Expositor 2] Presentar los datos reales de las 870 rutas de Arequipa: en Fluido (1.0x) la diferencia es moderada, pero en Hora Punta (1.6x) el Dron mantiene 3.69 min reduciendo 53.2% frente a Moto y 60.9% frente a Auto.
+      </aside>
+    </section>
+
+    <!-- SLIDE 07: EXPERIMENTO B - BENCHMARK CTEST Y OSRM -->
+    <section data-transition="slide">
+      <div class="slide-header">
+        <div class="slide-num" style="background:var(--green);">07</div>
+        <h2>Experimento B: Benchmark CTest (N=5) y Rutas OSRM</h2>
+      </div>
+      <div class="divider" style="background:linear-gradient(90deg,var(--green),rgba(21,128,61,0.1));"></div>
+
+      <div class="win fragment fade-up" onclick="openLb('diagrams/grafico_benchmark_osrm_ctest.png')" style="margin-bottom:0.55em;">
+        <div class="win-bar">
+          <div class="dot r"></div><div class="dot a"></div><div class="dot g"></div>
+          <span class="win-title">teo/lab11/diagrams/grafico_benchmark_osrm_ctest.png</span>
+        </div>
+        <img src="diagrams/grafico_benchmark_osrm_ctest.png" alt="Benchmark OSRM y CTest" style="max-height:335px;" />
+      </div>
+
+      <table class="clean fragment fade-up">
+        <thead><tr><th>Suite CTest</th><th>Aserciones</th><th>Media (N=5)</th><th>Desv. Est.</th><th>Mín / Máx (ms)</th></tr></thead>
+        <tbody>
+          <tr><td><span class="mono">test_dominio</span></td><td><strong>66 / 66</strong> (100%)</td><td>37.97 ms</td><td>± 20.25 ms</td><td>26.74 / 73.95 ms</td></tr>
+          <tr><td><span class="mono">test_generico</span></td><td><strong>39 / 39</strong> (100%)</td><td>188.71 ms</td><td>± 10.24 ms</td><td>179.18 / 204.54 ms</td></tr>
+          <tr><td><span class="mono">test_threading</span></td><td><strong>14 / 14</strong> (100%)</td><td>712.20 ms</td><td>± 12.01 ms</td><td>699.90 / 727.87 ms</td></tr>
+        </tbody>
+      </table>
+      <aside class="notes">
+        [5:15-6:05 Expositor 2] Explicar el histograma de las 870 rutas (media 4.92 km, 159.58 waypoints promedio) y las 5 repeticiones de CTest con 119/119 aserciones aprobadas en menos de 1 segundo total (938.88 ms).
+      </aside>
+    </section>
+
+    <!-- SLIDE 08: CALIDAD INTERNA Y 2 MEJORAS COMPROBADAS -->
+    <section data-transition="slide">
+      <div class="slide-header">
+        <div class="slide-num" style="background:var(--amber);">08</div>
+        <h2>Auditoría de Calidad y 2 Mejoras Comprobadas</h2>
+      </div>
+      <div class="divider" style="background:linear-gradient(90deg,var(--amber),rgba(180,83,9,0.1));"></div>
+
+      <div class="g2" style="margin-bottom:0.6em;">
+        <div class="card card-purple fragment fade-up">
+          <div class="txt-xs fw7 c-purple">📐 Mejora 1 (commit <span class="mono">050f6ea</span>): Volumen (m³)</div>
+          <p class="txt-xxs" style="margin:0.3em 0; line-height:1.5;">
+            <strong>Antes:</strong> solo peso (kg). 15 kg de plumas iba a Moto.<br>
+            <strong>Cambio:</strong> capacidad volumétrica <span class="mono">m³</span>, <span class="mono">puedeCargar(kg, vol)</span>, peso facturable <span class="mono">max(kg, vol*200)</span> y columna Volumen en GUI/CSV/JSON.<br>
+            <strong>Efecto:</strong> <strong>+9 aserciones</strong> (<span class="mono">test_capacidad_volumen_plumas</span>): 15 kg / 0.18 m³ rechazado en Moto (0.04 m³) → Auto (0.40 m³).
+          </p>
+        </div>
+
+        <div class="card card-cyan fragment fade-up">
+          <div class="txt-xs fw7 c-cyan">🛸 Mejora 2 (commit <span class="mono">36e4706</span>): Dron OCP</div>
+          <p class="txt-xxs" style="margin:0.3em 0; line-height:1.5;">
+            <strong>Antes:</strong> flota terrestre retenida en Hora Punta.<br>
+            <strong>Cambio:</strong> <span class="mono">Dron : public Vehiculo</span> (3 kg, 0.008 m³, 80 km/h, altitud 80 m, batería) + <span class="mono">DronFactory</span> sin tocar Moto/Auto/Camión.<br>
+            <strong>Efecto:</strong> <strong>+16 aserciones</strong> (<span class="mono">test_extension_dron_ocp</span>): 103 → <strong>119 tests</strong>, 0 regresiones, -53.2% tiempo en Hora Punta.
+          </p>
+        </div>
+      </div>
+
+      <div class="g4 fragment fade-up">
+        <div class="tile"><div class="val c-green">0</div><div class="lbl">Qt UI en Model</div></div>
+        <div class="tile"><div class="val c-green">0 / 0</div><div class="lbl">new/delete crudos</div></div>
+        <div class="tile"><div class="val">59</div><div class="lbl">Archivos C++</div></div>
+        <div class="tile"><div class="val c-blue">119</div><div class="lbl">Aserciones 100%</div></div>
+      </div>
+      <aside class="notes">
+        [6:05-7:05 Expositor 2] Detallar las 2 mejoras aplicadas tras retroalimentación docente (Volumen m³ para caso plumas y Dron bajo principio Open-Closed) junto con los indicadores de cohesión, acoplamiento y comprobabilidad.
+      </aside>
+    </section>
+
+    <!-- SLIDE 09: DEMOSTRACIÓN REPRODUCIBLE Y MANUAL/MEMORIA PDF -->
+    <section data-transition="slide">
+      <div class="slide-header">
+        <div class="slide-num">09</div>
+        <h2>Demostración Final y Documentación PDF</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="g2" style="margin-bottom:0.6em;">
+        <div class="win fragment fade-up" onclick="openLb('../../img/Captura de pantalla 2026-11-16 164029.png')">
+          <div class="win-bar">
+            <div class="dot r"></div><div class="dot a"></div><div class="dot g"></div>
+            <span class="win-title">Simulación 6 Hilos + Rutas OSRM</span>
+          </div>
+          <img src="../../img/Captura de pantalla 2026-11-16 164029.png" alt="Demo Activa" style="max-height:285px;" />
+        </div>
+
+        <div class="win fragment fade-up" onclick="openLb('../../img/Captura de pantalla 2026-11-16 164248.png')">
+          <div class="win-bar">
+            <div class="dot r"></div><div class="dot a"></div><div class="dot g"></div>
+            <span class="win-title">KPIs y Gráficos QtCharts</span>
+          </div>
+          <img src="../../img/Captura de pantalla 2026-11-16 164248.png" alt="KPIs SIGER" style="max-height:285px;" />
+        </div>
+      </div>
+
+      <div class="card fragment fade-up" style="padding:0.65em 1em;">
+        <div class="txt-xs fw7 c-navy" style="margin-bottom:0.3em;">🎬 Checklist Demo en Vivo &amp; Entregables en <span class="mono">teo/lab11/</span></div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4em;">
+          <span class="pill pill-purple">📐 15 kg Plumas (0.18 m³) → Auto</span>
+          <span class="pill pill-cyan">🛸 Dron Ruta Cyan (Hora Punta)</span>
+          <span class="pill pill-navy">⌨️ F10 Cockpit · 🌙 Ctrl+D · 💾 Ctrl+S</span>
+          <span class="pill pill-green">📄 Manual_Usuario.pdf &amp; Memoria_Descriptiva.pdf</span>
+        </div>
+      </div>
+      <aside class="notes">
+        [7:05-8:15 Expositor 2 o Demo compartida] Mostrar en vivo (o explicar sobre capturas) el flujo de plumas -> Auto, Dron volando en Cyan en Hora Punta 1.6x, Cockpit F10, CSV y mencionar Manual de Usuario PDF y Memoria Descriptiva PDF en teo/lab11/.
+      </aside>
+    </section>
+
+    <!-- SLIDE 10: LIMITACIONES Y CONCLUSIONES -->
+    <section data-transition="fade">
+      <div class="slide-header">
+        <div class="slide-num" style="background:var(--green);">10</div>
+        <h2>Discusión, Limitaciones y Conclusiones</h2>
+      </div>
+      <div class="divider" style="background:linear-gradient(90deg,var(--green),rgba(21,128,61,0.1));"></div>
+
+      <div class="g2" style="margin-bottom:0.65em;">
+        <div class="card card-red fragment fade-up">
+          <div class="txt-xs fw7 c-red" style="margin-bottom:0.35em;">🔎 Limitaciones Reconocidas</div>
+          <ul class="txt-xxs" style="margin:0; padding-left:1.1em; line-height:1.6;">
+            <li><strong>Tráfico global offline:</strong> caché OSRM estática y multiplicador global (1.0x–1.6x), sin incidentes dinámicos por calle.</li>
+            <li><strong>Modelo de Dron:</strong> batería inicial y consumo simplificado sin estaciones físicas de recarga ni zonas aéreas restringidas.</li>
+            <li><strong>Escala de prueba:</strong> tiempos medidos en simulación de escritorio acelerada, no telemetría física en campo.</li>
+          </ul>
+        </div>
+
+        <div class="card card-green fragment fade-up">
+          <div class="txt-xs fw7 c-green" style="margin-bottom:0.35em;">✅ Conclusiones Principales</div>
+          <ul class="txt-xxs" style="margin:0; padding-left:1.1em; line-height:1.6;">
+            <li><strong>Pregunta P-1 validada:</strong> 100% compatibilidad peso/volumen, 0 acoplamiento UI y 119/119 aserciones CTest.</li>
+            <li><strong>Arquitectura extensible:</strong> 5 patrones GoF y polimorfismo permitieron integrar Volumen y Drones con 0 regresiones.</li>
+            <li><strong>Entregables completos:</strong> Informe Word, Manual PDF, Memoria PDF, datos CSV, scripts y release <span class="mono">v2.0.0</span>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card card-blue fragment fade-up" style="text-align:center; padding:0.65em;">
+        <div class="txt-sm fw7 c-navy">🔗 github.com/ChipanaGerman/SIGER · Release Tag: v2.0.0</div>
+        <div class="txt-xxs c-muted">Tecnología de Objetos · Escuela Profesional de Ingeniería de Sistemas · UNSA 2026</div>
+      </div>
+      <aside class="notes">
+        [8:15-9:00 Expositor 2] Reconocer honestamente las 3 limitaciones (requerido en rúbrica Lab 11), resumir conclusiones y cerrar agradeciendo al jurado.
+      </aside>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true, slideNumber: 'c/t', transition: 'slide',
+    width: 1280, height: 720, margin: 0.04,
+    controls: true, progress: true,
+    plugins: [ RevealNotes, RevealHighlight ]
+  });
+  function openLb(src) { document.getElementById('lbImg').src = src; document.getElementById('lb').classList.add('on'); }
+  function closeLb() { document.getElementById('lb').classList.remove('on'); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+</script>
+</body>
+</html>

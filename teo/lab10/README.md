@@ -20,6 +20,8 @@
 
 ## 📁 Contenido de `teo/lab10/`
 - `SIGER_Lab10_Informe.docx` — Informe técnico completo del Laboratorio 10 en formato Microsoft Word (protocolo, matriz de 6 antecedentes, requerimientos y criterios de aceptación, trazabilidad, diseño POO/MVC, patrones candidatos, incremento funcional, análisis de preguntas, riesgos, decisiones, licencias, cronograma y referencias).
+- `presentacion_lab10.html` — Presentación web interactiva (8 slides para exposición de 7 minutos).
+- `Guion_Video_Lab10_2Personas.md` — Guión de video / exposición para 2 personas (7 min exactos).
 - `matriz_trazabilidad.csv` — Matriz inicial de trazabilidad (`Objetivo / Pregunta ↔ Requerimiento ↔ Clase ↔ Prueba ↔ Indicador`).
 - `diagrams/` — Fuentes `.puml` y diagramas PNG de Clases, Arquitectura MVC y Cronograma.
 

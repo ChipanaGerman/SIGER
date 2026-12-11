@@ -15,6 +15,8 @@
 - `SIGER_Lab11_Informe.docx` — Informe final de investigación formativa II (método experimental, POO avanzada, 5 patrones GoF con problema/participantes/diagrama/código/beneficio/costo, concurrencia medida, 2 mejoras aplicadas con efecto comprobado, análisis de preguntas, limitaciones y referencias).
 - `SIGER_Manual_Usuario.pdf` — Manual de Usuario paso a paso en formato PDF (instalación, operación del Cockpit, caso volumen/plumas, flota aérea de drones, atajos, exportación CSV y JSON).
 - `SIGER_Memoria_Descriptiva.pdf` — Memoria Descriptiva técnica en formato PDF (arquitectura física, especificaciones de clases, rutas OSRM, compilación y pruebas).
+- `presentacion_lab11.html` — Presentación web interactiva final de Lab 11 (10 slides con resultados experimentales y mejoras).
+- `Guion_Video_Lab11_2Personas.md` — Guión de video / exposición final para 2 personas (9 min exactos).
 - `matriz_trazabilidad_final.csv` — Matriz final completa de trazabilidad (`RF-01..RF-10`, `RNF-01..RNF-03`).
 - `reporte_pruebas_mediciones.md` — Reporte consolidado de pruebas CTest (`119/119`), auditoría estática y resultados sobre las 870 rutas OSRM.
 - `datos/` — Tablas CSV y JSON crudas generadas por `scripts/experimento_lab11.py`.
