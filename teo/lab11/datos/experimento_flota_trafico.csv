@@ -1,0 +1,13 @@
+condicion_trafico,vehiculo,velocidad_kmh,exento_trafico,tiempo_fisico_prom_min,tiempo_p95_min,duracion_simulador_prom_s
+Fluido (1.0x),Dron,80,Si,3.69,8.03,5.85
+Fluido (1.0x),Moto,60,No,4.92,10.71,9.32
+Fluido (1.0x),Auto,50,No,5.91,12.85,11.80
+Fluido (1.0x),Camion,40,No,7.39,16.06,14.28
+Moderado (1.25x),Dron,80,Si,3.69,8.03,5.85
+Moderado (1.25x),Moto,60,No,6.16,13.38,11.66
+Moderado (1.25x),Auto,50,No,7.39,16.06,14.75
+Moderado (1.25x),Camion,40,No,9.23,20.07,17.85
+Hora Punta (1.6x),Dron,80,Si,3.69,8.03,5.85
+Hora Punta (1.6x),Moto,60,No,7.88,17.13,14.92
+Hora Punta (1.6x),Auto,50,No,9.45,20.56,18.88
+Hora Punta (1.6x),Camion,40,No,11.82,25.70,22.85

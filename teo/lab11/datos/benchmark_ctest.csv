@@ -1,0 +1,16 @@
+suite,repeticion,tiempo_ms,pasados,fallidos,exit_code
+test_dominio,1,73.95,66,0,0
+test_dominio,2,32.84,66,0,0
+test_dominio,3,27.71,66,0,0
+test_dominio,4,28.60,66,0,0
+test_dominio,5,26.74,66,0,0
+test_generico,1,180.40,39,0,0
+test_generico,2,179.18,39,0,0
+test_generico,3,204.54,39,0,0
+test_generico,4,191.55,39,0,0
+test_generico,5,187.90,39,0,0
+test_threading,1,699.90,14,0,0
+test_threading,2,716.60,14,0,0
+test_threading,3,700.24,14,0,0
+test_threading,4,727.87,14,0,0
+test_threading,5,716.37,14,0,0

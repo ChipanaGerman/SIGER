@@ -1,0 +1,14 @@
+metrica,valor
+archivos_src_cpp_h,56
+archivos_tests_cpp,3
+lineas_totales_src_tests,7321
+includes_qtwidgets_en_model,0
+new_crudos_en_model,0
+delete_crudos_en_model,0
+shared_ptr_refs,97
+unique_ptr_refs,4
+weak_ptr_refs,8
+std_mutex_refs,23
+condition_variable_refs,1
+std_atomic_refs,14
+std_optional_refs,13

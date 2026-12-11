@@ -1,0 +1,52 @@
+{
+  "ctest": {
+    "test_dominio": {
+      "passed": 66,
+      "failed": 0,
+      "mean_ms": 37.968580005690455,
+      "stdev_ms": 20.250898697796014,
+      "min_ms": 26.7384999897331,
+      "max_ms": 73.95450002513826
+    },
+    "test_generico": {
+      "passed": 39,
+      "failed": 0,
+      "mean_ms": 188.71313999406993,
+      "stdev_ms": 10.239624336331309,
+      "min_ms": 179.17819996364415,
+      "max_ms": 204.54300002893433
+    },
+    "test_threading": {
+      "passed": 14,
+      "failed": 0,
+      "mean_ms": 712.1963799931109,
+      "stdev_ms": 12.005744363313648,
+      "min_ms": 699.8987999977544,
+      "max_ms": 727.8686999925412
+    }
+  },
+  "code_metrics": {
+    "archivos_src_cpp_h": 56,
+    "archivos_tests_cpp": 3,
+    "lineas_totales_src_tests": 7321,
+    "includes_qtwidgets_en_model": 0,
+    "new_crudos_en_model": 0,
+    "delete_crudos_en_model": 0,
+    "shared_ptr_refs": 97,
+    "unique_ptr_refs": 4,
+    "weak_ptr_refs": 8,
+    "std_mutex_refs": 23,
+    "condition_variable_refs": 1,
+    "std_atomic_refs": 14,
+    "std_optional_refs": 13
+  },
+  "osrm_summary": {
+    "total_rutas": 870,
+    "dist_mean_km": 4.924,
+    "dist_min_km": 0.259,
+    "dist_max_km": 19.241,
+    "wp_mean": 159.58,
+    "wp_max": 609,
+    "dur_mean_min": 9.39
+  }
+}
