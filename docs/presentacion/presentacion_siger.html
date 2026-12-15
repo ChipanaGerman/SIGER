@@ -78,6 +78,7 @@
       text-shadow: none;
     }
     .reveal p, .reveal li { color: var(--gray2); font-size: 0.88em; }
+    .reveal ul, .reveal ol { text-align: left; }
     .reveal td, .reveal th { color: var(--gray2); }
 
     .reveal .progress span { background: var(--blue); }
@@ -355,6 +356,36 @@
     .txt-xxs { font-size: 0.58em; }
     .mt4 { margin-top: 0.4em; }
     .mt6 { margin-top: 0.6em; }
+
+    /* ── SOPORTE DE IMPRESIÓN PDF (16:9 LIMPIO) ──────────── */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body::before, body::after {
+        display: none !important;
+      }
+      .reveal .pdf-page {
+        background:
+          radial-gradient(ellipse 55% 45% at 8% 12%,  rgba(37,99,235,0.08)  0%, transparent 70%),
+          radial-gradient(ellipse 40% 50% at 92% 80%, rgba(220,38,38,0.06)  0%, transparent 70%),
+          radial-gradient(ellipse 50% 40% at 50% 50%, rgba(124,58,237,0.04) 0%, transparent 70%),
+          linear-gradient(160deg, #f7f9fc 0%, #edf1f9 100%) !important;
+      }
+      .suite .fill {
+        animation: none !important;
+        width: 100% !important;
+      }
+      .fragment {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+      }
+      .reveal .controls, .reveal .progress, #lb {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1132,6 +1163,8 @@ Total Test time (real) = 1.92 sec</code></pre>
     maxScale: 2.0,
     controls: true,
     progress: true,
+    pdfSeparateFragments: false,
+    pdfMaxPagesPerSlide: 1,
     plugins: [ RevealNotes, RevealHighlight, RevealZoom ]
   });
 
